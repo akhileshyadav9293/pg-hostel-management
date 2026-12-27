@@ -48,6 +48,17 @@ const statusStyles = {
   billed: info,
   waived: neutral,
   due: warning,
+  reversed: danger,
+  void: neutral,
+  generated: success,
+  approved: success,
+  rejected: danger,
+  processing: info,
+  'pending approval': warning,
+  settled: success,
+  'deposit liability': warning,
+  refundable: info,
+  'revenue collection': success,
 };
 
 export function StatusBadge({ status, className }) {

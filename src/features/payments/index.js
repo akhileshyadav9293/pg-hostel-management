@@ -1,2 +1,17 @@
-// Public exports for the payments feature.
-export {};
+export {
+  AddPaymentRoute,
+  AddRefundRoute,
+  AddSecurityDepositRoute,
+  EditPaymentRoute,
+  PaymentDashboardRoute,
+  PaymentDetailsRoute,
+  PaymentReportsRoute,
+  PaymentSettingsRoute,
+  ReceiptDetailsRoute,
+  ReceiptsRoute,
+  RefundDetailsRoute,
+  RefundsRoute,
+  SecurityDepositDetailsRoute,
+  SecurityDepositsRoute,
+  TransactionsRoute,
+} from './components/PaymentsRouteLoader';

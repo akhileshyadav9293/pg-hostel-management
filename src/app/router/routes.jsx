@@ -60,12 +60,29 @@ import {
   RentGenerationRoute,
   RentManagementRoute,
 } from '@/features/billing';
+import {
+  AddPaymentRoute,
+  AddRefundRoute,
+  AddSecurityDepositRoute,
+  EditPaymentRoute,
+  PaymentDashboardRoute,
+  PaymentDetailsRoute,
+  PaymentReportsRoute,
+  PaymentSettingsRoute,
+  ReceiptDetailsRoute,
+  ReceiptsRoute,
+  RefundDetailsRoute,
+  RefundsRoute,
+  SecurityDepositDetailsRoute,
+  SecurityDepositsRoute,
+  TransactionsRoute,
+} from '@/features/payments';
 import { ProtectedLayout } from '@/layouts/ProtectedLayout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 const moduleRoutes = navigationItems
-  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents', '/bookings', '/check-in-out', '/billing'].includes(item.path))
+  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents', '/bookings', '/check-in-out', '/billing', '/payments'].includes(item.path))
   .map((item) => ({
     path: item.path.replace(/^\//, ''),
     element: <PlaceholderPage title={item.title} />,
@@ -154,6 +171,26 @@ export const routes = [
           { path: 'late-fees', element: <LateFeesRoute /> },
           { path: 'outstanding', element: <OutstandingDuesRoute /> },
           { path: 'settings', element: <BillingSettingsRoute /> },
+        ],
+      },
+      {
+        path: 'payments',
+        children: [
+          { index: true, element: <PaymentDashboardRoute /> },
+          { path: 'transactions', element: <TransactionsRoute /> },
+          { path: 'add', element: <AddPaymentRoute /> },
+          { path: ':paymentId', element: <PaymentDetailsRoute /> },
+          { path: ':paymentId/edit', element: <EditPaymentRoute /> },
+          { path: 'receipts', element: <ReceiptsRoute /> },
+          { path: 'receipts/:receiptId', element: <ReceiptDetailsRoute /> },
+          { path: 'security-deposits', element: <SecurityDepositsRoute /> },
+          { path: 'security-deposits/add', element: <AddSecurityDepositRoute /> },
+          { path: 'security-deposits/:depositId', element: <SecurityDepositDetailsRoute /> },
+          { path: 'refunds', element: <RefundsRoute /> },
+          { path: 'refunds/add', element: <AddRefundRoute /> },
+          { path: 'refunds/:refundId', element: <RefundDetailsRoute /> },
+          { path: 'reports', element: <PaymentReportsRoute /> },
+          { path: 'settings', element: <PaymentSettingsRoute /> },
         ],
       },
       ...moduleRoutes,

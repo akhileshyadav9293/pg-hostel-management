@@ -131,4 +131,13 @@ button:disabled {
     box-shadow: none;
     color: #0f172a;
   }
+  .receipt-paper {
+    width: 210mm;
+    min-height: 270mm;
+    max-width: none;
+    margin: 0 auto;
+    border: 0;
+    box-shadow: none;
+    color: #0f172a;
+  }
 }

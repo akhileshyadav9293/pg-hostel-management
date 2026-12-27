@@ -54,9 +54,9 @@ export const demoPaymentAllocationSchema = z.object({
   amount: z.coerce.number().positive('Allocation amount must be greater than zero'),
   allocatedAt: timestamp,
   status: z.enum(['Allocated', 'Confirmed', 'Reversed']).default('Allocated'),
-  adapter: z.literal('demo-read-only').default('demo-read-only'),
+  adapter: z.enum(['demo-read-only', 'payment-store']).default('demo-read-only'),
   reference: z.string().trim().max(120).default(''),
-  readOnly: z.literal(true).default(true),
+  readOnly: z.boolean().default(true),
 });
 
 export const invoiceInputSchema = z.object({

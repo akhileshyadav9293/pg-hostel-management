@@ -123,6 +123,19 @@ charges are previewed and applied manually; the frontend does not run a
 background scheduler. Printable invoices include A4 print styling, and payment
 recording remains isolated for the future Step 09 integration.
 
+## Payment & Security Deposit Management
+
+Payment routes are available under `/payments` and persist payment transactions,
+allocations, receipts, deposits, deductions, refunds, settlements and settings.
+Completed payments synchronize Step 08 invoice allocations through one
+transactional action; cancellation and reversal remove the related allocation and
+preserve audit history.
+
+Security deposits are modeled as refundable liabilities, not rental revenue.
+Only approved deductions and completed refunds affect the refundable balance.
+Receipt reprints retain their original receipt number, and checkout settlement
+does not release beds or alter resident occupancy.
+
 ## Folder Structure
 
 ```text
