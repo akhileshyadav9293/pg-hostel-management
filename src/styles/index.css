@@ -65,6 +65,12 @@ body {
   color: hsl(var(--foreground));
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  overflow-x: clip;
+}
+
+#root {
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 button,
@@ -99,4 +105,21 @@ button:disabled {
   border-radius: 999px;
   background: hsl(var(--muted-foreground) / 0.25);
   background-clip: padding-box;
+}
+
+@media print {
+  header.sticky,
+  aside,
+  .print\:hidden,
+  button,
+  [role="navigation"] {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+  }
+  body {
+    background: white;
+    color: black;
+  }
 }

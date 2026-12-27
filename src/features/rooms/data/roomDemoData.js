@@ -4,21 +4,6 @@ export const ROOM_TYPES = ['Single', 'Twin Sharing', 'Triple Sharing', 'Quad Sha
 export const ENTITY_STATUSES = ['Active', 'Inactive', 'Maintenance'];
 export const ALLOCATION_STATUSES = ['Active', 'Completed', 'Cancelled'];
 
-const residents = [
-  ['Aarav Jain', 'Madhya Pradesh', '9876000001'],
-  ['Ritika Shah', 'Gujarat', '9876000002'],
-  ['Kunal Mehta', 'Maharashtra', '9876000003'],
-  ['Sneha Iyer', 'Karnataka', '9876000004'],
-  ['Dev Malhotra', 'Punjab', '9876000005'],
-  ['Ananya Nair', 'Kerala', '9876000006'],
-  ['Rohit Verma', 'Uttar Pradesh', '9876000007'],
-  ['Pooja Menon', 'Tamil Nadu', '9876000008'],
-  ['Arjun Rao', 'Telangana', '9876000009'],
-  ['Meera Kapoor', 'Delhi', '9876000010'],
-  ['Vihaan Patel', 'Gujarat', '9876000011'],
-  ['Isha Nair', 'Karnataka', '9876000012'],
-];
-
 export const propertyIds = propertyDemoData.map(({ id }) => id);
 
 export const roomDemoData = (() => {
@@ -92,23 +77,20 @@ export const roomDemoData = (() => {
     })),
   );
 
-  const demoResidents = Array.from({ length: 36 }, (_, index) => {
-    const [name, homeState, phone] = residents[index % residents.length];
-    return {
-      id: `room-resident-${String(index + 1).padStart(3, '0')}`,
-      name: index < residents.length ? name : `${name} ${Math.floor(index / residents.length) + 1}`,
-      phone: String(Number(phone) + Math.floor(index / residents.length) * 20),
-      email: `${name.toLowerCase().replaceAll(' ', '.')}.${index + 1}@resident.demo`,
-      homeState,
-      status: 'Active',
-      emergencyContact: `91234${String(56000 + index).padStart(5, '0')}`,
-      createdAt: '2025-02-01T10:00:00.000Z',
-      updatedAt: '2026-12-20T10:00:00.000Z',
-    };
-  });
+  const allocationResidents = [
+    ['Aarav Jain', '9876000001'], ['Ritika Shah', '9876000002'], ['Kunal Mehta', '9876000003'],
+    ['Sneha Iyer', '9876000004'], ['Dev Malhotra', '9876000005'], ['Ananya Nair', '9876000006'],
+    ['Rohit Verma', '9876000007'], ['Pooja Menon', '9876000008'], ['Arjun Rao', '9876000009'],
+    ['Meera Kapoor', '9876000010'], ['Vihaan Patel', '9876000011'], ['Isha Nair', '9876000012'],
+  ];
 
-  const allocations = demoResidents.slice(0, 32).map((resident, index) => {
+  beds[32].status = 'Reserved';
+
+  const allocations = Array.from({ length: 32 }, (_, index) => {
     const bed = beds[index];
+    const residentIndex = index % allocationResidents.length;
+    const suffix = Math.floor(index / allocationResidents.length);
+    const [baseName, basePhone] = allocationResidents[residentIndex];
     return {
       id: `allocation-${String(index + 1).padStart(3, '0')}`,
       propertyId: bed.propertyId,
@@ -116,14 +98,14 @@ export const roomDemoData = (() => {
       floorId: bed.floorId,
       roomId: bed.roomId,
       bedId: bed.id,
-      residentId: resident.id,
+      residentId: `room-resident-${String(index + 1).padStart(3, '0')}`,
       startDate: `2026-${String((index % 9) + 1).padStart(2, '0')}-${String((index % 24) + 1).padStart(2, '0')}`,
       endDate: '',
       allocationDate: `2026-${String((index % 9) + 1).padStart(2, '0')}-${String((index % 24) + 1).padStart(2, '0')}`,
       expectedVacatingDate: '',
       releasedDate: '',
-      residentName: resident.name,
-      residentPhone: resident.phone,
+      residentName: suffix ? `${baseName} ${suffix + 1}` : baseName,
+      residentPhone: String(Number(basePhone) + suffix * 20),
       status: 'Active',
       monthlyRent: bed.monthlyRent,
       securityDeposit: 10000,
@@ -133,5 +115,5 @@ export const roomDemoData = (() => {
     };
   });
 
-  return { buildings, floors, rooms, beds, residents: demoResidents, allocations };
+  return { buildings, floors, rooms, beds, residents: [], allocations };
 })();

@@ -80,6 +80,17 @@ Dependent deletion, duplicate numbers/codes, room capacity, inactive entities
 and active allocations are validated in `roomManagementStore.js`. Allocation
 changes also apply a +/-1 occupancy delta to the corresponding property.
 
+## Resident Management
+
+Resident profiles live under `src/features/residents/` and use existing Step 03
+property and Step 04 room/bed IDs. The persisted resident store owns profiles,
+notes, document metadata, activities and resident IDs. Room & Bed remains the
+single source of truth for active allocations and derived occupancy.
+
+Residents created through the UI can be enquiries without a bed, reserved on an
+eligible bed, or assigned to an available bed. Bed changes and checkouts preserve
+all previous allocations and update resident/property status explicitly.
+
 ## Folder Structure
 
 ```text

@@ -1,2 +1,6 @@
-// Public exports for the residents feature.
-export {};
+export {
+  AddResidentRoute,
+  EditResidentRoute,
+  ResidentDetailsRoute,
+  ResidentsRoute,
+} from './components/ResidentsRouteLoader';

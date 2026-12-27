@@ -1,0 +1,172 @@
+import { residentSchema } from '../schemas/residentSchema';
+import { roomDemoData } from '@/features/rooms/data/roomDemoData';
+
+const profiles = [
+  ['Aarav Jain', 'Madhya Pradesh', 'Indore', 'Male', 'Professional', 'TCS'],
+  ['Ritika Shah', 'Gujarat', 'Ahmedabad', 'Female', 'Student', 'IIM Indore'],
+  ['Kunal Mehta', 'Maharashtra', 'Pune', 'Male', 'Professional', 'Infosys'],
+  ['Sneha Iyer', 'Karnataka', 'Bengaluru', 'Female', 'Professional', 'Accenture'],
+  ['Dev Malhotra', 'Punjab', 'Chandigarh', 'Male', 'Student', 'DAV College'],
+  ['Ananya Nair', 'Kerala', 'Kochi', 'Female', 'Professional', 'UST'],
+  ['Rohit Verma', 'Uttar Pradesh', 'Lucknow', 'Male', 'Professional', 'HCLTech'],
+  ['Pooja Menon', 'Tamil Nadu', 'Coimbatore', 'Female', 'Professional', 'Cognizant'],
+  ['Arjun Rao', 'Telangana', 'Hyderabad', 'Male', 'Intern', 'Microsoft'],
+  ['Meera Kapoor', 'Delhi', 'New Delhi', 'Female', 'Student', 'Delhi University'],
+  ['Vihaan Patel', 'Gujarat', 'Surat', 'Male', 'Student', 'MIT World Peace University'],
+  ['Isha Nair', 'Karnataka', 'Mysuru', 'Female', 'Professional', 'Bosch'],
+  ['Aditya Sharma', 'Rajasthan', 'Jaipur', 'Male', 'Professional', 'Wipro'],
+  ['Kavya Reddy', 'Andhra Pradesh', 'Vijayawada', 'Female', 'Student', 'Christ University'],
+  ['Nikhil Deshmukh', 'Maharashtra', 'Nagpur', 'Male', 'Professional', 'Persistent Systems'],
+  ['Saanvi Kulkarni', 'Maharashtra', 'Nashik', 'Female', 'Student', 'Symbiosis'],
+  ['Harsh Bansal', 'Rajasthan', 'Udaipur', 'Male', 'Professional', 'Capgemini'],
+  ['Tanvi Joshi', 'Gujarat', 'Vadodara', 'Female', 'Professional', 'Adani Group'],
+  ['Kabir Sethi', 'Delhi', 'New Delhi', 'Male', 'Student', 'IIT Delhi'],
+  ['Diya Chatterjee', 'West Bengal', 'Kolkata', 'Female', 'Professional', 'Deloitte'],
+  ['Yash Agrawal', 'Madhya Pradesh', 'Gwalior', 'Male', 'Business', 'Independent trader'],
+  ['Aditi Kulkarni', 'Maharashtra', 'Kolhapur', 'Female', 'Intern', 'Siemens'],
+  ['Pranav Nair', 'Kerala', 'Thiruvananthapuram', 'Male', 'Student', 'VIT Bhopal'],
+  ['Naina Gupta', 'Haryana', 'Gurugram', 'Female', 'Professional', 'Genpact'],
+  ['Rohan Das', 'Odisha', 'Bhubaneswar', 'Male', 'Professional', 'Tech Mahindra'],
+  ['Sakshi Singh', 'Uttar Pradesh', 'Kanpur', 'Female', 'Student', 'University of Lucknow'],
+  ['Ishaan Trivedi', 'Gujarat', 'Rajkot', 'Male', 'Professional', 'L&T Technology Services'],
+  ['Mitali Bose', 'West Bengal', 'Durgapur', 'Female', 'Professional', 'IBM'],
+  ['Manav Arora', 'Punjab', 'Ludhiana', 'Male', 'Student', 'Panjab University'],
+  ['Riya Pillai', 'Kerala', 'Kozhikode', 'Female', 'Professional', 'Oracle'],
+  ['Akash Mishra', 'Bihar', 'Patna', 'Male', 'Professional', 'Tata Projects'],
+  ['Neha Saxena', 'Madhya Pradesh', 'Bhopal', 'Female', 'Student', 'LNCT University'],
+  ['Siddharth Rao', 'Karnataka', 'Mangaluru', 'Male', 'Professional', 'Target'],
+  ['Avni Chawla', 'Himachal Pradesh', 'Shimla', 'Female', 'Intern', 'Amazon'],
+  ['Dhruv Khanna', 'Haryana', 'Faridabad', 'Male', 'Professional', 'Maruti Suzuki'],
+  ['Anushka Yadav', 'Uttar Pradesh', 'Noida', 'Female', 'Professional', 'Zomato'],
+];
+
+export const residentDemoData = profiles.map(
+  ([name, homeState, homeCity, gender, occupation, institutionOrEmployer], index) => {
+    const number = index + 1;
+    const id = `room-resident-${String(number).padStart(3, '0')}`;
+    const allocation = roomDemoData.allocations.find((item) => item.residentId === id);
+    const reservedBed = number === 34 ? roomDemoData.beds[32] : null;
+    const bed = roomDemoData.beds.find((item) => item.id === allocation?.bedId);
+    const room = roomDemoData.rooms.find((item) => item.id === allocation?.roomId);
+    const basePhone = 9800010000 + index * 7;
+    const createdAt = `2025-${String((index % 9) + 1).padStart(2, '0')}-${String((index % 24) + 1).padStart(2, '0')}T10:00:00.000Z`;
+    return residentSchema.parse({
+      id,
+      residentId: `RES-2026-${String(number).padStart(4, '0')}`,
+      fullName: name,
+      name,
+      phone: String(basePhone),
+      mobile: String(basePhone),
+      email: `${name.toLowerCase().replaceAll(' ', '.')}.${number}@resident.demo`,
+      gender: gender === 'Male' || gender === 'Female' ? gender : 'Prefer Not to Say',
+      dateOfBirth: `${1997 + (index % 8)}-${String((index % 12) + 1).padStart(2, '0')}-${String((index % 24) + 1).padStart(2, '0')}`,
+      homeState,
+      homeCity,
+      occupation,
+      occupationType: occupation === 'Professional' || occupation === 'Intern' ? 'Employee' : occupation,
+      aadhaarNumber: String(410000000000 + number * 137),
+      panNumber: `ABCDE${String(1000 + number).slice(-4)}F`,
+      identityDocumentType: 'Aadhaar Card',
+      identityDocumentNumber: String(410000000000 + number * 137),
+      institutionOrEmployer,
+      companyOrCollege: institutionOrEmployer,
+      currentState: homeState,
+      currentCity: homeCity,
+      currentCountry: 'India',
+      permanentState: homeState,
+      permanentCity: homeCity,
+      permanentCountry: 'India',
+      status: number > 34 ? 'Inactive' : number === 34 ? 'Reserved' : number === 33 ? 'Enquiry' : 'Active',
+      ...(allocation && {
+        propertyId: allocation.propertyId,
+        buildingId: allocation.buildingId,
+        floorId: allocation.floorId,
+        roomId: allocation.roomId,
+        bedId: allocation.bedId,
+        checkInDate: allocation.allocationDate,
+        expectedCheckOutDate: allocation.expectedVacatingDate,
+        monthlyRent: allocation.monthlyRent,
+        securityDeposit: allocation.securityDeposit,
+      }),
+      stayType: index % 4 === 0 ? 'Long Term' : 'Monthly',
+      bookingAmount: 2000,
+      rentDueDate: 5,
+      ...(reservedBed && {
+        propertyId: reservedBed.propertyId,
+        buildingId: reservedBed.buildingId,
+        floorId: reservedBed.floorId,
+        roomId: reservedBed.roomId,
+        bedId: reservedBed.id,
+        checkInDate: '2027-01-05',
+        monthlyRent: reservedBed.monthlyRent,
+        securityDeposit: reservedBed.securityDeposit,
+      }),
+      emergencyContactName: `${name.split(' ').at(-1)} Family`,
+      emergencyContactRelation: index % 2 === 0 ? 'Father' : 'Mother',
+      emergencyContact: String(9400010000 + index * 7),
+      emergencyMobile: String(9400010000 + index * 7),
+      notes: [{
+        id: `${id}-note-1`,
+        text: number > 32
+          ? 'Profile is ready for a future room assignment. Verified contact preference is WhatsApp.'
+          : 'Move-in details verified. Resident prefers WhatsApp for payment and maintenance updates.',
+        title: number > 32 ? 'Profile readiness note' : 'Move-in verification',
+        category: 'General',
+        createdAt: '2026-12-20T10:00:00.000Z',
+        createdBy: 'Aarav Mehta',
+      }],
+      documents: [
+        {
+          id: `${id}-document-aadhaar`,
+          name: `${name} - Aadhaar.pdf`,
+          type: 'application/pdf',
+          category: 'Aadhaar Card',
+          size: 420000 + index * 1250,
+          uploadedAt: '2026-12-18',
+          uploadedBy: 'Aarav Mehta',
+          url: '',
+          demo: true,
+        },
+        {
+          id: `${id}-document-agreement`,
+          name: `${name} - Resident Agreement.pdf`,
+          type: 'application/pdf',
+          category: 'Agreement',
+          size: 275000 + index * 900,
+          uploadedAt: '2026-12-19',
+          uploadedBy: 'Aarav Mehta',
+          url: '',
+          demo: true,
+        },
+      ],
+      activities: [
+        ...(allocation ? [{
+          id: `${id}-activity-allocation`,
+          title: 'Bed allocated',
+          description: `Check-in recorded for bed ${allocation.bedId}.`,
+          type: 'assigned',
+          residentId: id,
+          propertyId: allocation.propertyId,
+          roomId: allocation.roomId,
+          bedId: allocation.bedId,
+          at: `${allocation.allocationDate}T10:00:00.000Z`,
+          by: 'Aarav Mehta',
+        }] : []),
+        {
+          id: `${id}-activity-created`,
+          title: 'Resident profile created',
+          description: 'Identity, contact and emergency information was verified.',
+          type: 'created',
+          residentId: id,
+          at: createdAt,
+          by: 'Aarav Mehta',
+        },
+      ],
+      createdAt,
+      updatedAt: '2026-12-20T10:00:00.000Z',
+    });
+  },
+);
+
+export const demoResidents = residentDemoData;
+export default residentDemoData;

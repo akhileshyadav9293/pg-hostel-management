@@ -21,12 +21,18 @@ import {
   RoomsBedsDashboardRoute,
   RoomsRoute,
 } from '@/features/rooms';
+import {
+  AddResidentRoute,
+  EditResidentRoute,
+  ResidentDetailsRoute,
+  ResidentsRoute,
+} from '@/features/residents';
 import { ProtectedLayout } from '@/layouts/ProtectedLayout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 const moduleRoutes = navigationItems
-  .filter((item) => !['/', '/properties', '/rooms-beds'].includes(item.path))
+  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents'].includes(item.path))
   .map((item) => ({
     path: item.path.replace(/^\//, ''),
     element: <PlaceholderPage title={item.title} />,
@@ -64,6 +70,15 @@ export const routes = [
           { path: 'beds/add', element: <BedFormRoute /> },
           { path: 'beds/:bedId', element: <BedDetailsRoute /> },
           { path: 'beds/:bedId/edit', element: <BedFormRoute /> },
+        ],
+      },
+      {
+        path: 'residents',
+        children: [
+          { index: true, element: <ResidentsRoute /> },
+          { path: 'add', element: <AddResidentRoute /> },
+          { path: ':residentId', element: <ResidentDetailsRoute /> },
+          { path: ':residentId/edit', element: <EditResidentRoute /> },
         ],
       },
       ...moduleRoutes,

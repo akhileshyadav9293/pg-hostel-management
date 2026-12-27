@@ -17,7 +17,6 @@ const statusStyles = {
   resolved: success,
   available: success,
   occupied: info,
-  reserved: warning,
   maintenance: danger,
   pending: warning,
   open: warning,
@@ -29,6 +28,11 @@ const statusStyles = {
   high: danger,
   low: neutral,
   inactive: neutral,
+  enquiry: info,
+  reserved: warning,
+  'notice period': warning,
+  'checked out': neutral,
+  blacklisted: danger,
 };
 
 export function StatusBadge({ status, className }) {

@@ -10,7 +10,7 @@ import { Input } from '@/components/ui/Input';
 import { Select } from '@/components/ui/Select';
 import { Textarea } from '@/components/ui/Textarea';
 
-import { demoResidents } from '../data/roomManagementDemoData';
+import { useResidentStore } from '@/features/residents/store/residentStore';
 import { allocationSchema } from '../schemas/roomManagementSchemas';
 import { useRoomManagementStore } from '../store/roomManagementStore';
 
@@ -43,15 +43,23 @@ export function AllocateBedDialog({ bed, open, onOpenChange, onAssign }) {
   const allocatedResidentIds = new Set(
     allocations.filter((allocation) => allocation.status === 'Active').map((allocation) => allocation.residentId),
   );
-  const availableResidents = demoResidents.filter(
-    (resident) => resident.status === 'Active' && !allocatedResidentIds.has(resident.id),
+  const residents = useResidentStore((state) => state.residents);
+  const availableResidents = residents.filter(
+    (resident) =>
+      !['Blacklisted', 'Inactive'].includes(resident.status) &&
+      resident.status !== 'Reserved' &&
+      !allocatedResidentIds.has(resident.id),
   );
 
   const submit = form.handleSubmit((values) => {
-    const resident = demoResidents.find((item) => item.id === values.residentId);
-    const result = onAssign(bed.id, { ...values, residentName: resident?.name, residentPhone: resident?.phone });
+    const resident = residents.find((item) => item.id === values.residentId);
+    const result = useResidentStore.getState().assignBed(
+      resident.id,
+      bed.id,
+      values,
+    );
     if (!result?.ok) return toast.error('Bed could not be allocated', { description: result?.error });
-    toast.success(`${resident.name} assigned to bed ${bed.bedNumber ?? bed.number}`);
+    toast.success(`${resident.fullName} assigned to bed ${bed.bedNumber ?? bed.number}`);
     form.reset();
     onOpenChange(false);
   });
@@ -59,8 +67,8 @@ export function AllocateBedDialog({ bed, open, onOpenChange, onAssign }) {
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent className="max-w-lg">
-        <DialogTitle className="text-lg font-semibold">Assign Bed to Demo Resident</DialogTitle>
-        <DialogDescription className="mt-1 text-sm text-muted-foreground">Creates a temporary allocation. No resident record is created.</DialogDescription>
+        <DialogTitle className="text-lg font-semibold">Assign Bed to Resident</DialogTitle>
+        <DialogDescription className="mt-1 text-sm text-muted-foreground">Select an existing resident from the centralized resident directory.</DialogDescription>
         <form className="mt-5 grid gap-4 sm:grid-cols-2" onSubmit={submit}>
           <FormField
             as={Select}
@@ -72,7 +80,7 @@ export function AllocateBedDialog({ bed, open, onOpenChange, onAssign }) {
             {...form.register('residentId')}
           >
             <option value="">Select resident</option>
-            {availableResidents.map((resident) => <option key={resident.id} value={resident.id}>{resident.name} · {resident.phone}</option>)}
+            {availableResidents.map((resident) => <option key={resident.id} value={resident.id}>{resident.fullName} · {resident.mobile}</option>)}
           </FormField>
           <FormField as={Input} error={errors.allocationDate?.message} label="Allocation Date" required type="date" {...form.register('allocationDate')} />
           <FormField as={Input} error={errors.expectedVacatingDate?.message} label="Expected Vacating Date" type="date" {...form.register('expectedVacatingDate')} />

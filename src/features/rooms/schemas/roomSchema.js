@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import { residentInputSchema, residentSchema } from '@/features/residents/schemas/residentSchema';
 import { ALLOCATION_STATUSES, ENTITY_STATUSES, ROOM_TYPES } from '../data/roomDemoData';
 
 const id = z.string().trim().min(1, 'ID is required');
@@ -92,21 +93,6 @@ export const bedSchema = z.object({
   updatedAt: z.string().optional(),
 });
 
-export const residentSchema = z.object({
-  id,
-  name: text('Resident name'),
-  phone: z.string().trim().regex(/^[6-9]\d{9}$/, 'Enter a valid 10-digit mobile number'),
-  email: z.string().trim().email('Enter a valid email address').or(z.literal('')),
-  homeState: z.string().trim().max(80).default(''),
-  status: z.enum(['Active', 'Inactive']),
-  emergencyContact: z.string().trim().refine(
-    (value) => !value || /^[6-9]\d{9}$/.test(value),
-    'Enter a valid 10-digit emergency mobile number',
-  ).default(''),
-  createdAt: z.string().optional(),
-  updatedAt: z.string().optional(),
-});
-
 const allocationFields = {
   propertyId: id,
   buildingId: id,
@@ -155,7 +141,7 @@ export const buildingInputSchema = buildingSchema.omit({ id: true, createdAt: tr
 export const floorInputSchema = floorSchema.omit({ id: true, createdAt: true, updatedAt: true });
 export const roomInputSchema = roomSchema.omit({ id: true, createdAt: true, updatedAt: true });
 export const bedInputSchema = bedSchema.omit({ id: true, createdAt: true, updatedAt: true });
-export const residentInputSchema = residentSchema.omit({ id: true, createdAt: true, updatedAt: true });
+export { residentInputSchema, residentSchema };
 export const allocationInputSchema = z.object({
   ...allocationFields,
   createdAt: z.string().optional(),

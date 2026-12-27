@@ -12,8 +12,6 @@ import {
   buildingSchema,
   floorInputSchema,
   floorSchema,
-  residentInputSchema,
-  residentSchema,
   roomInputSchema,
   roomSchema,
 } from '../schemas/roomSchema';
@@ -31,6 +29,8 @@ import {
 } from '../utils/roomUtils';
 
 const PERSISTED_COLLECTIONS = ['buildings', 'floors', 'rooms', 'beds', 'residents', 'allocations'];
+const PERSISTED_ROOM_COLLECTIONS = PERSISTED_COLLECTIONS.filter((collection) => collection !== 'residents');
+let residentIntegration = null;
 const now = () => new Date().toISOString();
 const makeId = (prefix) => `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 const ok = (data) => ({ ok: true, data });
@@ -50,6 +50,21 @@ function parse(schema, input) {
 
 function findById(state, collection, id) {
   return state[collection].find((item) => item.id === id);
+}
+
+function residentRecords(state) {
+  return residentIntegration?.listResidents?.() ?? state.residents;
+}
+
+function residentById(state, id) {
+  return residentIntegration?.getResidentById?.(id) ?? findById(state, 'residents', id) ?? null;
+}
+
+export function registerResidentIntegration(integration) {
+  residentIntegration = integration;
+  return () => {
+    if (residentIntegration === integration) residentIntegration = null;
+  };
 }
 
 function collectionIds(state) {
@@ -106,7 +121,7 @@ function createStoreActions(set, get) {
   const stateData = () => {
     const state = get();
     return PERSISTED_COLLECTIONS.reduce((domain, collection) => {
-      domain[collection] = state[collection];
+      domain[collection] = collection === 'residents' ? residentRecords(state) : state[collection];
       return domain;
     }, {});
   };
@@ -311,35 +326,21 @@ function createStoreActions(set, get) {
     },
 
     addResident(input) {
-      return add('residents', residentInputSchema, 'resident', input, (state, data) => {
-        if (uniqueValue(state, 'residents', ['phone'], data)) return 'A resident with this phone number already exists.';
-        if (data.email && uniqueValue(state, 'residents', ['email'], data)) {
-          return 'A resident with this email address already exists.';
-        }
-        return null;
-      });
+      if (residentIntegration?.addResident) return residentIntegration.addResident(input);
+      return fail('Resident store is unavailable. Import the residents feature before managing residents.');
     },
     updateResident(id, input) {
-      return update('residents', residentSchema, id, input, (state, data) => {
-        if (uniqueValue(state, 'residents', ['phone'], data, id)) return 'A resident with this phone number already exists.';
-        if (data.email && uniqueValue(state, 'residents', ['email'], data, id)) {
-          return 'A resident with this email address already exists.';
-        }
-        if (data.status === 'Inactive' && state.allocations.some((allocation) =>
-          allocation.residentId === id && allocation.status === 'Active'
-        )) {
-          return 'End the resident’s active allocation before marking the resident inactive.';
-        }
-        return null;
-      });
+      if (residentIntegration?.updateResident) return residentIntegration.updateResident(id, input);
+      return fail('Resident store is unavailable. Import the residents feature before managing residents.');
     },
     deleteResident(id) {
-      if (!findById(get(), 'residents', id)) return fail('Resident not found.');
-      if (get().allocations.some((allocation) => allocation.residentId === id)) {
-        return fail('Delete the resident allocation history before deleting this resident.');
-      }
-      set({ residents: get().residents.filter((item) => item.id !== id) });
-      return ok(id);
+      if (residentIntegration?.deleteResident) return residentIntegration.deleteResident(id);
+      return fail('Resident store is unavailable. Import the residents feature before managing residents.');
+    },
+    syncResidentRecords(residents) {
+      const next = Array.isArray(residents) ? residents : [];
+      set({ residents: next });
+      return ok(next);
     },
 
     allocateBed(bedIdOrInput, details = {}) {
@@ -348,9 +349,9 @@ function createStoreActions(set, get) {
         : (bedIdOrInput ?? {});
       const bed = findById(get(), 'beds', input.bedId);
       if (!bed) return fail('Bed not found.');
-      const resident = findById(get(), 'residents', input.residentId);
+      const resident = residentById(get(), input.residentId);
       if (!resident) return fail('Resident not found.');
-      if (resident.status !== 'Active') return fail('Only active residents can be allocated a bed.');
+      if (['Blacklisted', 'Inactive'].includes(resident.status)) return fail('This resident is not eligible for a new allocation.');
       if (bed.status !== 'Available') return fail('This bed is not available for allocation.');
       if (get().allocations.some((allocation) => allocation.bedId === bed.id && allocation.status === 'Active')) {
         return fail('This bed is already occupied.');
@@ -380,8 +381,8 @@ function createStoreActions(set, get) {
           monthlyRent: input.monthlyRent ?? bed.monthlyRent ?? findById(get(), 'rooms', bed.roomId)?.monthlyRent ?? 0,
           securityDeposit: input.securityDeposit ?? 0,
           notes: input.notes ?? '',
-          residentName: input.residentName ?? resident.name,
-          residentPhone: input.residentPhone ?? resident.phone,
+          residentName: input.residentName ?? resident.fullName ?? resident.name,
+          residentPhone: input.residentPhone ?? resident.mobile ?? resident.phone,
           residentId: resident.id,
         },
         (state, data) => validHierarchy(state, data, 'bed'),
@@ -474,7 +475,18 @@ function createStoreActions(set, get) {
       return getBedById(stateData(), id);
     },
     getResidentById(id) {
-      return findById(get(), 'residents', id) ?? null;
+      return residentById(get(), id);
+    },
+    getResidents() {
+      return residentRecords(get());
+    },
+    getActiveAllocationForResident(residentId) {
+      return get().allocations.find(
+        (allocation) => allocation.residentId === residentId && allocation.status === 'Active',
+      ) ?? null;
+    },
+    getAllocationsForResident(residentId) {
+      return get().allocations.filter((allocation) => allocation.residentId === residentId);
     },
     getRoomsForProperty(propertyId) {
       return getRoomsForProperty(stateData(), propertyId);
@@ -500,10 +512,15 @@ export const useRoomManagementStore = create(
     name: 'pg-hostel:room-management-store',
     storage: createJSONStorage(() => localStorage),
     partialize: (state) => Object.fromEntries(
-      PERSISTED_COLLECTIONS.map((collection) => [collection, state[collection]]),
+      PERSISTED_ROOM_COLLECTIONS.map((collection) => [collection, state[collection]]),
     ),
-    version: 1,
-    merge: (persisted, current) => ({ ...current, ...(persisted ?? {}) }),
+    version: 2,
+    migrate: (persisted) => {
+      if (!persisted || typeof persisted !== 'object') return persisted;
+      const { residents: ignoredResidents, ...roomRecords } = persisted;
+      return roomRecords;
+    },
+    merge: (persisted, current) => ({ ...current, ...(persisted ?? {}), residents: current.residents }),
   }),
 );
 
