@@ -1,2 +1,13 @@
-// Public exports for the rooms feature.
-export {};
+export {
+  BedDetailsRoute,
+  BedFormRoute,
+  BedsRoute,
+  BuildingDetailsRoute,
+  BuildingFormRoute,
+  BuildingsRoute,
+  FloorsRoute,
+  RoomDetailsRoute,
+  RoomFormRoute,
+  RoomsBedsDashboardRoute,
+  RoomsRoute,
+} from './components/RoomsRouteLoader';

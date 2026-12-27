@@ -68,6 +68,18 @@ Property mutations use the persisted Zustand `propertyStore`. Uploaded images an
 documents remain in browser `localStorage` and are never sent to a server. Unsafe
 deletion is blocked when a property has occupied beds or active residents.
 
+## Rooms & Beds Management
+
+The Rooms & Beds module is available under `/rooms-beds` and is organized inside
+`src/features/rooms/`. It uses the existing Step 03 property IDs and owns one
+persisted hierarchy of buildings, floors, rooms, beds, demo residents,
+allocations and history.
+
+Occupancy is derived from that hierarchy rather than stored as copied totals.
+Dependent deletion, duplicate numbers/codes, room capacity, inactive entities
+and active allocations are validated in `roomManagementStore.js`. Allocation
+changes also apply a +/-1 occupancy delta to the corresponding property.
+
 ## Folder Structure
 
 ```text

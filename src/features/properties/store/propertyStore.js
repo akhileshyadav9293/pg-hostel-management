@@ -209,6 +209,23 @@ export const usePropertyStore = create(
         set({ properties: get().properties.map((item) => (item.id === propertyId ? next : item)) });
         return true;
       },
+      applyRoomOccupancyDelta(id, delta) {
+        const property = get().getPropertyById(id);
+        if (!property) return false;
+        const occupiedBeds = Math.max(
+          0,
+          Math.min(Number(property.totalBeds) || 0, (Number(property.occupiedBeds) || 0) + delta),
+        );
+        const next = {
+          ...property,
+          occupiedBeds,
+          availableBeds: Math.max(0, (Number(property.totalBeds) || 0) - occupiedBeds),
+          occupancyRate: property.totalBeds ? (occupiedBeds / property.totalBeds) * 100 : 0,
+          updatedAt: timestamp(),
+        };
+        set({ properties: get().properties.map((item) => (item.id === id ? next : item)) });
+        return true;
+      },
       getPropertyById(id) {
         return get().properties.find((property) => property.id === id);
       },

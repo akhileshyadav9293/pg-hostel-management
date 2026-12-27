@@ -1,8 +1,8 @@
-import { useId } from 'react';
+import { forwardRef, useId } from 'react';
 
 import { cn } from '@/utils/cn';
 
-export function FormField({
+export const FormField = forwardRef(function FormField({
   as: Component,
   label,
   description,
@@ -11,7 +11,7 @@ export function FormField({
   inputRef,
   className,
   ...props
-}) {
+}, forwardedRef) {
   const generatedId = useId();
   const id = props.id ?? generatedId;
   const describedBy = error
@@ -30,7 +30,7 @@ export function FormField({
         aria-describedby={describedBy}
         aria-invalid={Boolean(error)}
         id={id}
-        ref={inputRef}
+        ref={inputRef ?? forwardedRef}
         {...props}
       />
       {error ? (
@@ -44,4 +44,4 @@ export function FormField({
       ) : null}
     </div>
   );
-}
+});

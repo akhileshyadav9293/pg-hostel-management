@@ -8,12 +8,25 @@ import {
   PropertiesPage,
   PropertyDetailsPage,
 } from '@/features/properties';
+import {
+  BedDetailsRoute,
+  BedFormRoute,
+  BedsRoute,
+  BuildingDetailsRoute,
+  BuildingFormRoute,
+  BuildingsRoute,
+  FloorsRoute,
+  RoomDetailsRoute,
+  RoomFormRoute,
+  RoomsBedsDashboardRoute,
+  RoomsRoute,
+} from '@/features/rooms';
 import { ProtectedLayout } from '@/layouts/ProtectedLayout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 const moduleRoutes = navigationItems
-  .filter((item) => item.path !== '/' && item.path !== '/properties')
+  .filter((item) => !['/', '/properties', '/rooms-beds'].includes(item.path))
   .map((item) => ({
     path: item.path.replace(/^\//, ''),
     element: <PlaceholderPage title={item.title} />,
@@ -32,6 +45,25 @@ export const routes = [
           { path: 'add', element: <AddPropertyPage /> },
           { path: ':propertyId', element: <PropertyDetailsPage /> },
           { path: ':propertyId/edit', element: <EditPropertyPage /> },
+        ],
+      },
+      {
+        path: 'rooms-beds',
+        children: [
+          { index: true, element: <RoomsBedsDashboardRoute /> },
+          { path: 'buildings', element: <BuildingsRoute /> },
+          { path: 'buildings/add', element: <BuildingFormRoute /> },
+          { path: 'buildings/:buildingId', element: <BuildingDetailsRoute /> },
+          { path: 'buildings/:buildingId/edit', element: <BuildingFormRoute /> },
+          { path: 'floors', element: <FloorsRoute /> },
+          { path: 'rooms', element: <RoomsRoute /> },
+          { path: 'rooms/add', element: <RoomFormRoute /> },
+          { path: 'rooms/:roomId', element: <RoomDetailsRoute /> },
+          { path: 'rooms/:roomId/edit', element: <RoomFormRoute /> },
+          { path: 'beds', element: <BedsRoute /> },
+          { path: 'beds/add', element: <BedFormRoute /> },
+          { path: 'beds/:bedId', element: <BedDetailsRoute /> },
+          { path: 'beds/:bedId/edit', element: <BedFormRoute /> },
         ],
       },
       ...moduleRoutes,

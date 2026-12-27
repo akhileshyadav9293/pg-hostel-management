@@ -23,7 +23,7 @@ import {
 export const navigationItems = [
   { title: 'Dashboard', path: '/', icon: LayoutDashboard },
   { title: 'Properties', path: '/properties', icon: Building2 },
-  { title: 'Rooms & Beds', path: '/rooms', icon: BedDouble },
+  { title: 'Rooms & Beds', path: '/rooms-beds', icon: BedDouble },
   { title: 'Residents', path: '/residents', icon: UsersRound },
   { title: 'Bookings', path: '/bookings', icon: CalendarCheck },
   {
