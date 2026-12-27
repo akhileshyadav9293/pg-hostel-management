@@ -387,7 +387,10 @@ function createStoreActions(set, get) {
         },
         (state, data) => validHierarchy(state, data, 'bed'),
       );
-      if (result.ok) usePropertyStore.getState().applyRoomOccupancyDelta(bed.propertyId, 1);
+      if (result.ok) {
+        replace('beds', bed.id, { ...bed, status: 'Occupied', updatedAt: now() });
+        usePropertyStore.getState().applyRoomOccupancyDelta(bed.propertyId, 1);
+      }
       return result;
     },
     updateAllocation(id, input) {
@@ -415,7 +418,11 @@ function createStoreActions(set, get) {
         endDate,
         releasedDate: endDate,
       });
-      if (result.ok) usePropertyStore.getState().applyRoomOccupancyDelta(allocation.propertyId, -1);
+      if (result.ok) {
+        const bed = findById(get(), 'beds', allocation.bedId);
+        if (bed) replace('beds', bed.id, { ...bed, status: 'Available', updatedAt: now() });
+        usePropertyStore.getState().applyRoomOccupancyDelta(allocation.propertyId, -1);
+      }
       return result;
     },
     deallocateBed(bedId, endDate) {

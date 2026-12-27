@@ -1,2 +1,9 @@
-// Public exports for the bookings feature.
-export {};
+export {
+  AddBookingRoute,
+  BookingCalendarRoute,
+  BookingDetailsRoute,
+  BookingsDashboardRoute,
+  BookingsListRoute,
+  EditBookingRoute,
+  WaitlistRoute,
+} from './components/BookingRouteLoader';

@@ -91,6 +91,17 @@ Residents created through the UI can be enquiries without a bed, reserved on an
 eligible bed, or assigned to an available bed. Bed changes and checkouts preserve
 all previous allocations and update resident/property status explicitly.
 
+## Booking & Reservation Management
+
+Booking routes are available under `/bookings`, with list, add/edit/details,
+calendar and waitlist screens. The booking store persists bookings, reservations,
+advance records, activity history and waitlist entries. Active reservations and
+bed state are synchronized through Room & Bed; check-in conversion uses Resident
+Management as the sole allocation/profile integration.
+
+Reservations are expired when the app loads or booking data is refreshed. This is
+frontend-only behavior, not a server-side scheduler.
+
 ## Folder Structure
 
 ```text

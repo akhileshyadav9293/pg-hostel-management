@@ -27,12 +27,21 @@ import {
   ResidentDetailsRoute,
   ResidentsRoute,
 } from '@/features/residents';
+import {
+  AddBookingRoute,
+  BookingCalendarRoute,
+  BookingDetailsRoute,
+  BookingsDashboardRoute,
+  BookingsListRoute,
+  EditBookingRoute,
+  WaitlistRoute,
+} from '@/features/bookings';
 import { ProtectedLayout } from '@/layouts/ProtectedLayout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 const moduleRoutes = navigationItems
-  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents'].includes(item.path))
+  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents', '/bookings'].includes(item.path))
   .map((item) => ({
     path: item.path.replace(/^\//, ''),
     element: <PlaceholderPage title={item.title} />,
@@ -79,6 +88,18 @@ export const routes = [
           { path: 'add', element: <AddResidentRoute /> },
           { path: ':residentId', element: <ResidentDetailsRoute /> },
           { path: ':residentId/edit', element: <EditResidentRoute /> },
+        ],
+      },
+      {
+        path: 'bookings',
+        children: [
+          { index: true, element: <BookingsDashboardRoute /> },
+          { path: 'list', element: <BookingsListRoute /> },
+          { path: 'add', element: <AddBookingRoute /> },
+          { path: 'calendar', element: <BookingCalendarRoute /> },
+          { path: 'waitlist', element: <WaitlistRoute /> },
+          { path: ':bookingId', element: <BookingDetailsRoute /> },
+          { path: ':bookingId/edit', element: <EditBookingRoute /> },
         ],
       },
       ...moduleRoutes,
