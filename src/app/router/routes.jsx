@@ -36,12 +36,22 @@ import {
   EditBookingRoute,
   WaitlistRoute,
 } from '@/features/bookings';
+import {
+  AddCheckInRoute,
+  AddCheckOutRoute,
+  CheckInDetailsRoute,
+  CheckInOutDashboardRoute,
+  CheckInsRoute,
+  CheckOutDetailsRoute,
+  CheckOutsRoute,
+  InspectionsRoute,
+} from '@/features/check-in-out';
 import { ProtectedLayout } from '@/layouts/ProtectedLayout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 const moduleRoutes = navigationItems
-  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents', '/bookings'].includes(item.path))
+  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents', '/bookings', '/check-in-out'].includes(item.path))
   .map((item) => ({
     path: item.path.replace(/^\//, ''),
     element: <PlaceholderPage title={item.title} />,
@@ -100,6 +110,19 @@ export const routes = [
           { path: 'waitlist', element: <WaitlistRoute /> },
           { path: ':bookingId', element: <BookingDetailsRoute /> },
           { path: ':bookingId/edit', element: <EditBookingRoute /> },
+        ],
+      },
+      {
+        path: 'check-in-out',
+        children: [
+          { index: true, element: <CheckInOutDashboardRoute /> },
+          { path: 'check-ins', element: <CheckInsRoute /> },
+          { path: 'check-in/add', element: <AddCheckInRoute /> },
+          { path: 'check-in/:id', element: <CheckInDetailsRoute /> },
+          { path: 'check-outs', element: <CheckOutsRoute /> },
+          { path: 'check-out/add', element: <AddCheckOutRoute /> },
+          { path: 'check-out/:id', element: <CheckOutDetailsRoute /> },
+          { path: 'inspections', element: <InspectionsRoute /> },
         ],
       },
       ...moduleRoutes,

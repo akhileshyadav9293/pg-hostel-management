@@ -22,6 +22,10 @@ export default defineConfig({
           if (/node_modules\/(d3-|@reduxjs\/|redux|immer\/|reselect\/|victory-vendor\/|decimal\.js-light\/)/.test(id)) {
             return 'chart-vendor';
           }
+          if (id.includes('node_modules/zod/')) return 'zod';
+          if (/src[\\/](features[\\/](check-in-out|bookings|residents|rooms)[\\/]store|store[\\/])/.test(id)) {
+            return 'domain-stores';
+          }
           return undefined;
         },
       },

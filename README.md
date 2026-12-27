@@ -102,6 +102,14 @@ Management as the sole allocation/profile integration.
 Reservations are expired when the app loads or booking data is refreshed. This is
 frontend-only behavior, not a server-side scheduler.
 
+## Check-in & Check-out Management
+
+Check-in/out operational records live under `src/features/check-in-out/`. The
+module persists check-ins, check-outs, inspections, inventory returns, key
+records, meter readings and activities. Final workflows delegate allocation,
+reservation and resident-status changes to the existing Room & Bed, Booking and
+Resident stores, with snapshot rollback if a downstream update fails.
+
 ## Folder Structure
 
 ```text

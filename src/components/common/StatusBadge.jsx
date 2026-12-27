@@ -33,6 +33,13 @@ const statusStyles = {
   'notice period': warning,
   'checked out': neutral,
   blacklisted: danger,
+  scheduled: info,
+  inspected: success,
+  'settlement pending': warning,
+  'checkout requested': warning,
+  'checkout scheduled': warning,
+  'inspection pending': warning,
+  'inspection completed': success,
 };
 
 export function StatusBadge({ status, className }) {
