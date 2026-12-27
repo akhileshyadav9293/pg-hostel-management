@@ -1,0 +1,170 @@
+# PG & Hostel Management Frontend
+
+## Project Overview
+
+This repository contains the frontend architecture for a professional PG and
+hostel management SaaS application. It currently provides the application
+foundation and the dashboard. Other business modules are placeholders, and there
+are no backend services, database definitions, or third-party payment
+integrations.
+
+The application uses JavaScript and a feature-based structure so related UI,
+business logic, data access, and validation can grow together without creating
+a monolithic frontend.
+
+## Technology Stack
+
+- React.js
+- Vite
+- JavaScript (ES6+)
+- React Router DOM
+- Zustand
+- Tailwind CSS
+- Shadcn UI component conventions with Radix UI primitives
+- React Hook Form and Zod
+- Lucide React
+- Recharts
+- Sonner
+- date-fns
+
+## Getting Started
+
+```bash
+npm install
+npm run dev
+```
+
+Available scripts:
+
+- `npm run dev` - start the Vite development server
+- `npm run build` - create a production build in `dist/`
+- `npm run preview` - preview the production build locally
+
+Copy `.env.example` to `.env` when environment values are needed. Only variables
+prefixed with `VITE_` are exposed to frontend code.
+
+## Dashboard
+
+The dashboard (`/`) lives in `src/features/dashboard/` and runs entirely on local
+demo data.
+
+- `data/` generates one dataset relative to the current date. Every statistic,
+  chart and table is derived from it.
+- `utils/buildDashboardView.js` applies the property and date filters.
+- Counts and pending rent are shown as of the end of the selected range.
+  "Monthly" figures cover the month of that date, up to that date.
+- Today's check-ins and check-outs, upcoming check-outs, agreement expiry and
+  notifications ignore the date filter.
+- Filter preferences are saved in `localStorage`.
+
+## Property Management
+
+Property routes live under `src/features/properties/` and use six local demo
+properties. `/properties` provides summary metrics, a filterable grid/table
+directory and pagination. `/properties/add`, `/properties/:propertyId` and
+`/properties/:propertyId/edit` provide validated CRUD and complete details.
+
+Property mutations use the persisted Zustand `propertyStore`. Uploaded images and
+documents remain in browser `localStorage` and are never sent to a server. Unsafe
+deletion is blocked when a property has occupied beds or active residents.
+
+## Folder Structure
+
+```text
+.
+|-- index.html
+|-- components.json
+|-- src/
+|   |-- app/
+|   |   |-- providers/
+|   |   `-- router/
+|   |-- assets/
+|   |-- components/
+|   |   |-- ui/
+|   |   |-- common/
+|   |   |-- forms/
+|   |   |-- tables/
+|   |   `-- charts/
+|   |-- constants/
+|   |-- data/
+|   |   |-- constants/
+|   |   `-- mock/
+|   |-- features/
+|   |   |-- dashboard/
+|   |   |-- properties/
+|   |   |-- rooms/
+|   |   |-- residents/
+|   |   |-- bookings/
+|   |   |-- check-in-out/
+|   |   |-- billing/
+|   |   |-- payments/
+|   |   |-- expenses/
+|   |   |-- staff/
+|   |   |-- complaints/
+|   |   |-- visitors/
+|   |   |-- attendance/
+|   |   |-- mess/
+|   |   |-- inventory/
+|   |   |-- agreements/
+|   |   |-- notifications/
+|   |   |-- reports/
+|   |   |-- resident-portal/
+|   |   |-- settings/
+|   |   `-- subscription/
+|   |-- hooks/
+|   |-- layouts/
+|   |-- services/
+|   |   |-- api/
+|   |   |-- mock/
+|   |   `-- storage/
+|   |-- store/
+|   |-- styles/
+|   `-- utils/
+|-- .env.example
+|-- .gitignore
+|-- jsconfig.json
+|-- package.json
+`-- vite.config.js
+```
+
+Each business feature can own focused `components/`, `pages/`, `hooks/`,
+`services/`, `data/`, and `schemas/` folders as needed. Every feature exposes its
+intentional public surface through `index.js`; consumers should avoid importing
+its internal implementation files directly.
+
+## Directory Responsibilities
+
+- `app/` - application bootstrap, providers, and route composition.
+- `assets/` - imported images, icons, fonts, and other static source assets.
+- `components/` - reusable UI shared across features; subfolders group primitive
+  UI, common compositions, forms, tables, and charts.
+- `layouts/` - page shells and structural layouts shared by route groups.
+- `features/` - independently organized business capabilities.
+- `hooks/` - application-wide React hooks that are not owned by one feature.
+- `store/` - Zustand stores for genuinely cross-feature client state.
+- `services/` - API clients, storage adapters, and temporary mock services.
+- `data/` - static mock data and application-level data constants.
+- `utils/` - small, reusable, framework-independent helper functions.
+- `constants/` - shared configuration values and application constants.
+- `styles/` - global styles and future Tailwind-related style entry points.
+
+## Future Development Guidelines
+
+1. Keep a capability's UI, domain rules, schemas, hooks, data, and service code
+   inside its feature unless at least two features genuinely need it.
+2. Put reusable presentational components in `components/`; keep business-aware
+   components in the owning feature.
+3. Keep route definitions in `app/router/` and compose providers in
+   `app/providers/` rather than expanding the root component.
+4. Use services as boundaries around network and storage access. UI components
+   should not contain raw API request details.
+5. Keep mock data under `data/mock/` or a feature's own `data/` folder, never
+   mixed into presentation code.
+6. Export through feature `index.js` files to keep internal modules private and
+   refactoring safe.
+7. Use JavaScript only and avoid TypeScript files.
+8. Add future Shadcn UI components through the configured `components.json`
+   aliases and preserve the existing JavaScript-only convention.
+9. Add tests alongside the behavior they cover and keep the architecture free
+   of backend, database, authentication, or payment-gateway implementations
+   unless those are explicitly introduced in a later frontend integration step.
