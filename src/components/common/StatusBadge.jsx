@@ -40,6 +40,14 @@ const statusStyles = {
   'checkout scheduled': warning,
   'inspection pending': warning,
   'inspection completed': success,
+  draft: neutral,
+  paid: success,
+  'partially paid': warning,
+  unpaid: warning,
+  voided: danger,
+  billed: info,
+  waived: neutral,
+  due: warning,
 };
 
 export function StatusBadge({ status, className }) {
@@ -49,7 +57,7 @@ export function StatusBadge({ status, className }) {
     <span
       className={cn(
         'inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium ring-1 ring-inset',
-        statusStyles[normalizedStatus] ?? statusStyles.inactive,
+        statusStyles[normalizedStatus] ?? (normalizedStatus.endsWith('d overdue') ? statusStyles.overdue : statusStyles.inactive),
         className,
       )}
     >

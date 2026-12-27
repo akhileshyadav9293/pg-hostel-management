@@ -4,9 +4,9 @@
 
 This repository contains the frontend architecture for a professional PG and
 hostel management SaaS application. It currently provides the application
-foundation and the dashboard. Other business modules are placeholders, and there
-are no backend services, database definitions, or third-party payment
-integrations.
+foundation plus the Dashboard, Property, Rooms & Beds, Resident, Booking,
+Check-in/out and Rent & Billing modules. There are no backend services, database
+definitions, or third-party payment integrations.
 
 The application uses JavaScript and a feature-based structure so related UI,
 business logic, data access, and validation can grow together without creating
@@ -109,6 +109,19 @@ module persists check-ins, check-outs, inspections, inventory returns, key
 records, meter readings and activities. Final workflows delegate allocation,
 reservation and resident-status changes to the existing Room & Bed, Booking and
 Resident stores, with snapshot rollback if a downstream update fails.
+
+## Rent & Billing Management
+
+Billing routes are available under `/billing` and persist invoices, additional
+charges, recurring rules, late-fee policies, settings and billing activity in
+the `billingStore`. Dashboard totals, invoice balances and outstanding reports
+are calculated from those records and read-only demo payment allocations.
+
+Monthly rent generation previews active allocations, applies configured
+proration, excludes finalized checkouts and blocks duplicate invoices. Recurring
+charges are previewed and applied manually; the frontend does not run a
+background scheduler. Printable invoices include A4 print styling, and payment
+recording remains isolated for the future Step 09 integration.
 
 ## Folder Structure
 

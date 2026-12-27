@@ -46,12 +46,26 @@ import {
   CheckOutsRoute,
   InspectionsRoute,
 } from '@/features/check-in-out';
+import {
+  AdditionalChargesRoute,
+  BillingDashboardRoute,
+  BillingSettingsRoute,
+  InvoiceCreateRoute,
+  InvoiceDetailsRoute,
+  InvoiceEditRoute,
+  InvoiceListRoute,
+  LateFeesRoute,
+  OutstandingDuesRoute,
+  RecurringChargesRoute,
+  RentGenerationRoute,
+  RentManagementRoute,
+} from '@/features/billing';
 import { ProtectedLayout } from '@/layouts/ProtectedLayout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
 
 const moduleRoutes = navigationItems
-  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents', '/bookings', '/check-in-out'].includes(item.path))
+  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents', '/bookings', '/check-in-out', '/billing'].includes(item.path))
   .map((item) => ({
     path: item.path.replace(/^\//, ''),
     element: <PlaceholderPage title={item.title} />,
@@ -123,6 +137,23 @@ export const routes = [
           { path: 'check-out/add', element: <AddCheckOutRoute /> },
           { path: 'check-out/:id', element: <CheckOutDetailsRoute /> },
           { path: 'inspections', element: <InspectionsRoute /> },
+        ],
+      },
+      {
+        path: 'billing',
+        children: [
+          { index: true, element: <BillingDashboardRoute /> },
+          { path: 'invoices', element: <InvoiceListRoute /> },
+          { path: 'invoices/add', element: <InvoiceCreateRoute /> },
+          { path: 'invoices/:invoiceId', element: <InvoiceDetailsRoute /> },
+          { path: 'invoices/:invoiceId/edit', element: <InvoiceEditRoute /> },
+          { path: 'rent', element: <RentManagementRoute /> },
+          { path: 'rent/generate', element: <RentGenerationRoute /> },
+          { path: 'recurring-charges', element: <RecurringChargesRoute /> },
+          { path: 'additional-charges', element: <AdditionalChargesRoute /> },
+          { path: 'late-fees', element: <LateFeesRoute /> },
+          { path: 'outstanding', element: <OutstandingDuesRoute /> },
+          { path: 'settings', element: <BillingSettingsRoute /> },
         ],
       },
       ...moduleRoutes,
