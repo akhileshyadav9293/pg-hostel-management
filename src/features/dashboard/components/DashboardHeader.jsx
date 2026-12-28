@@ -36,10 +36,14 @@ export function DashboardHeader({ view }) {
     }
   };
 
-  const handleExport = () => {
+  const handleExport = async () => {
     try {
-      const fileName = downloadReport(view);
-      toast.success('Report exported', { description: fileName });
+      const { fileName, result } = await downloadReport(view);
+      if (result !== 'cancelled') {
+        toast.success(result === 'shared' ? 'Report shared' : 'Report exported', {
+          description: fileName,
+        });
+      }
     } catch (error) {
       console.error(error);
       toast.error('The report could not be exported.');

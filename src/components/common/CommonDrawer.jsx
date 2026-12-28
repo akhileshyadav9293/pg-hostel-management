@@ -13,7 +13,7 @@ export function CommonDrawer({
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
-        className="bottom-0 left-auto right-0 top-0 h-dvh w-full max-w-md translate-x-0 translate-y-0 rounded-none border-y-0 border-r-0 sm:rounded-l-2xl"
+        className="ui-drawer-content bottom-0 left-auto right-0 top-0 h-dvh w-full max-w-md translate-x-0 translate-y-0 rounded-none border-y-0 border-r-0 sm:rounded-l-2xl"
         showCloseButton={false}
       >
         <div className="flex h-full flex-col">

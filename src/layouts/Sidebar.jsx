@@ -1,4 +1,5 @@
-import { ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Sparkles, X } from 'lucide-react';
+import { useEffect } from 'react';
 import { NavLink } from 'react-router-dom';
 
 import { appMeta } from '@/constants/app';
@@ -16,13 +17,15 @@ import { cn } from '@/utils/cn';
 function Brand({ collapsed = false }) {
   return (
     <div className={cn('flex h-16 items-center border-b border-border px-4', collapsed && 'justify-center')}>
-      <img
-        alt=""
-        className="h-9 w-11 shrink-0"
-        height="36"
-        src={hpmIconUrl}
-        width="44"
-      />
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/8 ring-1 ring-primary/10">
+        <img
+          alt="HPM"
+          className="h-8 w-10"
+          height="32"
+          src={hpmIconUrl}
+          width="40"
+        />
+      </span>
       {!collapsed ? (
         <div className="ml-3 min-w-0">
           <p className="truncate text-sm font-extrabold tracking-[0.16em]">{appMeta.name}</p>
@@ -45,9 +48,9 @@ function SidebarNav({ collapsed, onNavigate }) {
             aria-label={collapsed ? item.title : undefined}
             className={({ isActive }) =>
               cn(
-                'group flex h-10 items-center rounded-lg px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground',
+                'ui-ai-nav-link group relative flex h-10 items-center overflow-hidden rounded-lg px-3 text-sm font-medium text-muted-foreground transition-[background-color,color,transform,box-shadow] duration-150 before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 before:transition-opacity hover:bg-muted/70 hover:text-foreground active:scale-[0.99]',
                 collapsed && 'justify-center px-0',
-                isActive && 'bg-primary/10 text-primary hover:bg-primary/15 hover:text-primary',
+                isActive && 'bg-primary/10 text-primary shadow-xs before:opacity-100 hover:bg-primary/15 hover:text-primary',
               )
             }
             end={item.path === '/'}
@@ -55,7 +58,7 @@ function SidebarNav({ collapsed, onNavigate }) {
             onClick={onNavigate}
             to={item.path}
           >
-            <Icon className="size-[18px] shrink-0" />
+            <Icon className="size-[18px] shrink-0 transition-transform duration-150 group-hover:scale-105" />
             {!collapsed ? (
               <>
                 <span className="ml-3 min-w-0 flex-1 truncate">{item.title}</span>
@@ -92,19 +95,55 @@ export function Sidebar() {
     (state) => state.setMobileSidebarOpen,
   );
 
+  useEffect(() => {
+    if (!mobileOpen) return undefined;
+
+    const previousOverflow = document.body.style.overflow;
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') setMobileSidebarOpen(false);
+    };
+
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [mobileOpen, setMobileSidebarOpen]);
+
   return (
     <TooltipProvider>
       <aside
         className={cn(
-          'fixed inset-y-0 left-0 z-40 hidden border-r border-border bg-card transition-[width] duration-200 lg:flex lg:flex-col',
+          'ui-ai-sidebar fixed inset-y-0 left-0 z-40 hidden border-r border-border bg-card shadow-[2px_0_12px_rgba(15,23,42,0.025)] transition-[width] duration-300 ease-out lg:flex lg:flex-col',
           collapsed ? 'w-20' : 'w-64',
         )}
       >
         <Brand collapsed={collapsed} />
         <SidebarNav collapsed={collapsed} />
+        <div className={cn('mx-3 mb-3', collapsed && 'mx-2')}>
+          <div
+            className={cn(
+              'flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/[0.045] p-3',
+              collapsed && 'justify-center p-2.5',
+            )}
+          >
+            <span className="relative flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shadow-primary/20">
+              <Sparkles className="size-4" />
+              <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full border-2 border-card bg-emerald-500" />
+            </span>
+            {!collapsed ? (
+              <div className="min-w-0">
+                <p className="text-xs font-semibold text-foreground">AI-ready workspace</p>
+                <p className="truncate text-[10px] text-muted-foreground">Smart, connected operations</p>
+              </div>
+            ) : null}
+          </div>
+        </div>
         <button
           aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="mx-3 mb-4 flex h-9 items-center justify-center rounded-lg border border-border bg-muted/50 text-muted-foreground hover:bg-muted hover:text-foreground"
+          className="mx-3 mb-4 flex h-9 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
           onClick={toggleSidebar}
           type="button"
         >
@@ -115,7 +154,7 @@ export function Sidebar() {
       <div
         aria-hidden={!mobileOpen}
         className={cn(
-          'fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[2px] transition-opacity lg:hidden',
+          'fixed inset-0 z-50 bg-slate-950/55 backdrop-blur-[3px] transition-opacity duration-200 lg:hidden',
           mobileOpen ? 'visible opacity-100' : 'invisible opacity-0',
         )}
         onClick={() => setMobileSidebarOpen(false)}
@@ -125,7 +164,7 @@ export function Sidebar() {
         aria-hidden={!mobileOpen}
         inert={mobileOpen ? undefined : ''}
         className={cn(
-          'fixed inset-y-0 left-0 z-50 flex w-[min(20rem,85vw)] flex-col border-r border-border bg-card shadow-2xl transition-transform duration-200 lg:hidden',
+          'ui-ai-sidebar fixed inset-y-0 left-0 z-50 flex w-[min(20rem,85vw)] flex-col border-r border-border bg-card shadow-2xl transition-transform duration-300 ease-out lg:hidden',
           mobileOpen ? 'translate-x-0' : '-translate-x-full',
         )}
       >

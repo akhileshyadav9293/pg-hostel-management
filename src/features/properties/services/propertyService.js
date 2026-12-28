@@ -1,4 +1,5 @@
 import { slug } from '../utils/propertyUtils';
+import { csvFile, shareOrDownloadFile } from '@/utils/shareFile';
 
 const ID_PREFIX = 'property';
 
@@ -63,15 +64,8 @@ export function downloadPropertyCsv(property) {
   const csv = propertyToCsvRows(property)
     .map((row) => row.map(escapeCsv).join(','))
     .join('\r\n');
-  const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = `${slug(property.code)}-details.csv`;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  const filename = `${slug(property.code)}-details.csv`;
+  return shareOrDownloadFile(csvFile(filename, csv), `${property.name} details`);
 }
 
 export function readFileAsDataUrl(file) {

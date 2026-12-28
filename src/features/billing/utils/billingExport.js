@@ -1,18 +1,11 @@
 import { formatCurrency } from '@/features/dashboard/utils/formatters';
+import { csvFile, shareOrDownloadFile } from '@/utils/shareFile';
 
 const escape = (value) => `"${String(value ?? '').replaceAll('"', '""')}"`;
 
 function download(filename, rows) {
   const csv = rows.map((row) => row.map(escape).join(',')).join('\r\n');
-  const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = filename;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  return shareOrDownloadFile(csvFile(filename, csv), filename);
 }
 
 export function exportInvoicesCsv(invoices) {

@@ -7,7 +7,7 @@ export const demoPropertyOptions = [
 
 export const demoUser = {
   name: 'Aarav Mehta',
-  email: 'aarav@havenly.demo',
+  email: 'aarav@batchcode.com',
   initials: 'AM',
   role: 'Property Admin',
 };

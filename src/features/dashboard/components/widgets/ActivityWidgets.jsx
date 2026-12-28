@@ -52,7 +52,9 @@ export function RecentActivities({ activities, now }) {
         title: activity.title,
         detail: activity.description,
         meta: formatRelative(activity.timestamp, now),
+        timestamp: activity.timestamp,
       }))}
+      sortItems
       title="Recent Activities"
     />
   );

@@ -33,7 +33,13 @@ export function ResidentsPage() {
       />
       <ResidentStats availableBeds={availableBeds} residents={residents} />
       <ResidentFilters buildings={buildings} controls={controls} floors={floors} properties={roomDomain.properties} roomDomain={roomDomain} rooms={rooms} />
-      {controls.view === 'grid' ? <><ResidentCards residents={controls.rows} roomDomain={roomDomain} /><div className="overflow-hidden rounded-xl border border-border bg-card"><Pagination {...controls.pagination} /></div></> : <ResidentTable pagination={controls.pagination} residents={controls.rows} roomDomain={roomDomain} />}
+      <div
+        aria-live="polite"
+        className="ui-view-enter space-y-5"
+        key={`${controls.view}-${controls.pagination.page}`}
+      >
+        {controls.view === 'grid' ? <><ResidentCards residents={controls.rows} roomDomain={roomDomain} /><div className="overflow-hidden rounded-xl border border-border bg-card"><Pagination {...controls.pagination} /></div></> : <ResidentTable pagination={controls.pagination} residents={controls.rows} roomDomain={roomDomain} />}
+      </div>
     </div>
   );
 }

@@ -16,7 +16,7 @@ export function DropdownMenuContent({
       <DropdownMenuPrimitive.Content
         align={align}
         className={cn(
-          'z-50 min-w-48 rounded-xl border border-border bg-card p-1.5 text-card-foreground shadow-xl',
+          'ui-dropdown-content z-50 min-w-48 rounded-xl border border-border bg-card p-1.5 text-card-foreground shadow-xl',
           className,
         )}
         sideOffset={sideOffset}

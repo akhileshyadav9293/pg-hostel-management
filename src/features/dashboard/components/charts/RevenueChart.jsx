@@ -1,6 +1,7 @@
 import { Area, CartesianGrid, ComposedChart, Legend, Line, Tooltip, XAxis, YAxis } from 'recharts';
 
 import { EmptyState } from '@/components/common/EmptyState';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { CHART_COLORS } from '../../constants/dashboardConstants';
 import { formatCompactCurrency, formatCurrency } from '../../utils/formatters';
@@ -14,6 +15,7 @@ const axisProps = {
 };
 
 export function RevenueChart({ data, periodTotal, rangeLabel, className }) {
+  const prefersReducedMotion = useReducedMotion();
   const hasData = data.some((item) => item.revenue || item.billed);
 
   return (
@@ -42,7 +44,8 @@ export function RevenueChart({ data, periodTotal, rangeLabel, className }) {
               dataKey="revenue"
               fill={CHART_COLORS.primary}
               fillOpacity={0.12}
-              isAnimationActive={false}
+              animationDuration={500}
+              isAnimationActive={!prefersReducedMotion}
               name="Revenue"
               stroke={CHART_COLORS.primary}
               strokeWidth={2}
@@ -51,7 +54,8 @@ export function RevenueChart({ data, periodTotal, rangeLabel, className }) {
             <Line
               dataKey="billed"
               dot={false}
-              isAnimationActive={false}
+              animationDuration={500}
+              isAnimationActive={!prefersReducedMotion}
               name="Rent billed"
               stroke={CHART_COLORS.billed}
               strokeDasharray="5 4"

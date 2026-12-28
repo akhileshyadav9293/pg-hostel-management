@@ -11,7 +11,7 @@ import { BookingStatusBadge } from './BookingStatusBadge';
 
 export function BookingCards({ bookings, roomDomain }) {
   return (
-    <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <div className="ui-stagger grid gap-5 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
       {bookings.map((booking) => {
         const property = roomDomain.properties.find((item) => item.id === booking.propertyId);
         const room = roomDomain.rooms.find((item) => item.id === booking.roomId);

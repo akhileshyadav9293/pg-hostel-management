@@ -19,7 +19,11 @@ export function DataTable({
   return (
     <Card className={cn('overflow-hidden', className)}>
       {toolbar ? <div className="border-b border-border">{toolbar}</div> : null}
-      <div className="overflow-x-auto">
+      <div
+        aria-label={`${caption || 'Data'} table. Swipe horizontally to view all columns.`}
+        className="ui-table-scroll overflow-x-auto"
+        tabIndex={0}
+      >
         <table
           className={cn(
             'w-full border-collapse text-left text-sm',
@@ -27,13 +31,13 @@ export function DataTable({
           )}
         >
           {caption ? <caption className="sr-only">{caption}</caption> : null}
-          <thead className="bg-muted/60">
+          <thead className="bg-muted/70">
             <tr>
               {columns.map((column) => (
                 <th
                   className={cn(
-                    'whitespace-nowrap font-medium text-muted-foreground',
-                    compact ? 'px-4 py-2.5 text-xs' : 'px-5 py-3.5',
+                    'whitespace-nowrap font-semibold uppercase tracking-wide text-muted-foreground',
+                    compact ? 'px-4 py-2.5 text-[11px]' : 'px-5 py-3 text-[11px]',
                   )}
                   key={column.key}
                   scope="col"
@@ -43,9 +47,16 @@ export function DataTable({
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-border">
+          <tbody
+            className="divide-y divide-border"
+            key={`${pagination?.page ?? 1}:${data.map((row, index) => getRowId(row, index)).join('|')}`}
+          >
             {data.map((row, index) => (
-              <tr className="transition-colors hover:bg-muted/40" key={getRowId(row, index)}>
+              <tr
+                className="ui-table-row transition-colors duration-150 hover:bg-primary/[0.035]"
+                key={getRowId(row, index)}
+                style={{ '--row-index': Math.min(index, 8) }}
+              >
                 {columns.map((column) => (
                   <td
                     className={compact ? 'whitespace-nowrap px-4 py-3' : 'px-5 py-4'}

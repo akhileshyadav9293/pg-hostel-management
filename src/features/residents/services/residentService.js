@@ -1,4 +1,5 @@
 import { csvEscape } from '../utils/residentHelpers';
+import { csvFile, shareOrDownloadFile } from '@/utils/shareFile';
 
 export function residentCsvRows(residents, roomDomain) {
   return [
@@ -33,15 +34,8 @@ export function downloadResidentsCsv(residents, roomDomain) {
   const csv = residentCsvRows(residents, roomDomain)
     .map((row) => row.map(csvEscape).join(','))
     .join('\r\n');
-  const blob = new Blob([`\uFEFF${csv}`], { type: 'text/csv;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const anchor = document.createElement('a');
-  anchor.href = url;
-  anchor.download = `residents-${new Date().toISOString().slice(0, 10)}.csv`;
-  document.body.appendChild(anchor);
-  anchor.click();
-  anchor.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
+  const filename = `residents-${new Date().toISOString().slice(0, 10)}.csv`;
+  return shareOrDownloadFile(csvFile(filename, csv), 'HPM residents report');
 }
 
 export function readFile(file) {

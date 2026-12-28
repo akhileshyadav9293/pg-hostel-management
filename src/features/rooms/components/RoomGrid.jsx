@@ -12,7 +12,7 @@ import { OccupancyBar } from './OccupancyBar';
 export function RoomGrid({ rooms }) {
   if (!rooms.length) return <Card><EmptyState description="Try changing the room filters." title="No rooms found" /></Card>;
   return (
-    <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
+    <div className="ui-stagger grid gap-5 md:grid-cols-2 2xl:grid-cols-3">
       {rooms.map((room) => (
         <Card className="overflow-hidden" key={room.id}>
           <div className="relative h-36 bg-gradient-to-br from-primary/15 to-muted">

@@ -22,7 +22,7 @@ export function WidgetCard({ title, description, action, className, children }) 
 
   return (
     <section aria-labelledby={titleId} className={cn('min-w-0', className)}>
-      <Card className="flex h-full flex-col">
+      <Card className="ui-card-hover flex h-full flex-col">
         <WidgetHeader action={action} description={description} id={titleId} title={title} />
         <div className="flex-1 px-5 pb-5">{children}</div>
       </Card>

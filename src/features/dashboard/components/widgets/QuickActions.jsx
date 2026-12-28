@@ -22,7 +22,12 @@ export function QuickActions() {
           const Icon = icons[action.id];
 
           return (
-            <Button asChild className="justify-start" key={action.id} variant="secondary">
+            <Button
+              asChild
+              className="justify-start [&_svg]:transition-transform [&_svg]:duration-150 hover:[&_svg]:translate-x-0.5"
+              key={action.id}
+              variant="secondary"
+            >
               <Link to={action.path}>
                 <Icon aria-hidden="true" className="text-primary" />
                 {action.label}

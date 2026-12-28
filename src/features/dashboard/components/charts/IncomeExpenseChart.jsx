@@ -1,6 +1,7 @@
 import { Bar, BarChart, CartesianGrid, Legend, Tooltip, XAxis, YAxis } from 'recharts';
 
 import { EmptyState } from '@/components/common/EmptyState';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { CHART_COLORS } from '../../constants/dashboardConstants';
 import { formatCompactCurrency, formatCurrency } from '../../utils/formatters';
@@ -14,6 +15,7 @@ const axisProps = {
 };
 
 export function IncomeExpenseChart({ data, periodTotals, rangeLabel, className }) {
+  const prefersReducedMotion = useReducedMotion();
   const hasData = data.some((item) => item.revenue || item.expenses);
 
   return (
@@ -44,7 +46,8 @@ export function IncomeExpenseChart({ data, periodTotals, rangeLabel, className }
             <Bar
               dataKey="revenue"
               fill={CHART_COLORS.primary}
-              isAnimationActive={false}
+              animationDuration={450}
+              isAnimationActive={!prefersReducedMotion}
               maxBarSize={28}
               name="Income"
               radius={[4, 4, 0, 0]}
@@ -52,7 +55,8 @@ export function IncomeExpenseChart({ data, periodTotals, rangeLabel, className }
             <Bar
               dataKey="expenses"
               fill={CHART_COLORS.expense}
-              isAnimationActive={false}
+              animationDuration={450}
+              isAnimationActive={!prefersReducedMotion}
               maxBarSize={28}
               name="Expenses"
               radius={[4, 4, 0, 0]}

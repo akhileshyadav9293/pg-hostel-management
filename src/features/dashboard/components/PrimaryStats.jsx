@@ -26,7 +26,7 @@ const icons = {
 
 export function PrimaryStats({ stats }) {
   return (
-    <section aria-label="Key statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+    <section aria-label="Key statistics" className="ui-stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {stats.map((stat) => (
         <StatCard
           description={stat.comparisonLabel}

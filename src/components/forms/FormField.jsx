@@ -34,7 +34,7 @@ export const FormField = forwardRef(function FormField({
         {...props}
       />
       {error ? (
-        <p className="text-xs text-destructive" id={`${id}-error`}>
+        <p aria-live="polite" className="text-xs text-destructive" id={`${id}-error`}>
           {error}
         </p>
       ) : description ? (

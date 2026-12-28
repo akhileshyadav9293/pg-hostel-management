@@ -1,4 +1,5 @@
 import { formatDate } from '@/utils/date';
+import { csvFile, shareOrDownloadFile } from '@/utils/shareFile';
 
 function escapeCell(value) {
   let text = String(value ?? '');
@@ -97,21 +98,13 @@ export function buildReportRows(view) {
   ];
 }
 
-export function downloadReport(view) {
+export async function downloadReport(view) {
   // The BOM keeps ₹ and en dashes intact when the file is opened in Excel.
-  const blob = new Blob([`\uFEFF${toCsv(buildReportRows(view))}`], {
-    type: 'text/csv;charset=utf-8',
-  });
-  const url = URL.createObjectURL(blob);
   const fileName = `dashboard-report-${view.range.start}-to-${view.range.end}.csv`;
+  const result = await shareOrDownloadFile(
+    csvFile(fileName, toCsv(buildReportRows(view))),
+    'HPM dashboard report',
+  );
 
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = fileName;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 0);
-
-  return fileName;
+  return { fileName, result };
 }

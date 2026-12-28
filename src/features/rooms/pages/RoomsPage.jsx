@@ -45,7 +45,13 @@ export function RoomsPage() {
     <div className="mx-auto max-w-[1600px] space-y-6">
       <RoomsBedsHeader addLabel="Add Room" addTo="/rooms-beds/rooms/add" description="Room inventory, capacity and bed availability." title="Rooms" />
       <DirectoryFilterBar clear={directory.clear} filters={filters} onFilter={(key, value) => key === 'sort' ? directory.setSort(value) : directory.setFilter(key, value)} onSearch={directory.setSearch} onView={setView} placeholder="Search room number" search={directory.search} view={view} />
-      {view === 'grid' ? <><RoomGrid rooms={directory.rows} /><div className="overflow-hidden rounded-xl border border-border bg-card"><Pagination {...directory.pagination} /></div></> : <DataTable caption="Rooms" columns={columns} data={directory.rows} emptyState={{ title: 'No rooms found' }} getRowId={(row) => row.id} pagination={directory.pagination} />}
+      <div
+        aria-live="polite"
+        className="ui-view-enter space-y-5"
+        key={`${view}-${directory.pagination.page}`}
+      >
+        {view === 'grid' ? <><RoomGrid rooms={directory.rows} /><div className="overflow-hidden rounded-xl border border-border bg-card"><Pagination {...directory.pagination} /></div></> : <DataTable caption="Rooms" columns={columns} data={directory.rows} emptyState={{ title: 'No rooms found' }} getRowId={(row) => row.id} pagination={directory.pagination} />}
+      </div>
       <ConfirmDialog
         confirmLabel="Delete Room"
         description={`Delete Room ${deleting?.number ?? ''}? Rooms with beds or active allocations cannot be deleted.`}

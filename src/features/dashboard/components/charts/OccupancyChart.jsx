@@ -1,12 +1,15 @@
 import { Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts';
 
 import { EmptyState } from '@/components/common/EmptyState';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 
 import { formatNumber, formatPercent } from '../../utils/formatters';
 import { WidgetCard } from '../WidgetCard';
 import { ChartTooltip } from './ChartParts';
 
 export function OccupancyChart({ occupancy, className }) {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
     <WidgetCard
       className={className}
@@ -22,7 +25,8 @@ export function OccupancyChart({ occupancy, className }) {
                   data={occupancy.segments}
                   dataKey="value"
                   innerRadius={66}
-                  isAnimationActive={false}
+                  animationDuration={500}
+                  isAnimationActive={!prefersReducedMotion}
                   nameKey="name"
                   outerRadius={92}
                   paddingAngle={2}

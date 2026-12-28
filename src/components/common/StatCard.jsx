@@ -26,14 +26,14 @@ export function StatCard({
   const tone = trendTone ?? (trendDirection === 'down' ? 'negative' : 'positive');
 
   return (
-    <Card className={cn('p-5', className)}>
+    <Card className={cn('ui-card-hover p-5', className)}>
       <div className="flex items-start justify-between gap-4">
         <div>
           <p className="text-sm font-medium text-muted-foreground">{title}</p>
           <p className="mt-2 text-2xl font-semibold tracking-tight">{value}</p>
         </div>
         {Icon ? (
-          <span className="rounded-xl bg-primary/10 p-2.5 text-primary">
+          <span className="rounded-xl bg-primary/10 p-2.5 text-primary ring-1 ring-primary/10 transition-colors hover:bg-primary/15">
             <Icon className="size-5" />
           </span>
         ) : null}

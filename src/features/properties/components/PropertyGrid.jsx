@@ -19,7 +19,7 @@ export function PropertyGrid({ properties }) {
   }
 
   return (
-    <div className="grid gap-5 md:grid-cols-2 2xl:grid-cols-4">
+    <div className="ui-stagger grid gap-5 md:grid-cols-2 2xl:grid-cols-4">
       {properties.map((property) => {
         const status = occupancy(property);
         return (

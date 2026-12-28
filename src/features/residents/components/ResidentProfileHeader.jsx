@@ -2,6 +2,7 @@ import { ArrowLeft, BedDouble, Pencil, Printer, StickyNote } from 'lucide-react'
 import { Link } from 'react-router-dom';
 
 import { Button } from '@/components/ui/Button';
+import { ContactActions } from '@/components/common/ContactActions';
 
 import { ResidentAvatar } from './ResidentAvatar';
 import { ResidentStatusBadge } from './ResidentStatusBadge';
@@ -21,6 +22,11 @@ export function ResidentProfileHeader({ resident, roomDomain, onAssign, onStatus
           <p className="mt-2 text-sm text-muted-foreground">{resident.mobile} · {resident.email || 'No email'} · {property?.name ?? 'No allocation'}{room ? ` · Room ${room.number}` : ''}{bed ? ` / Bed ${bed.number}` : ''}</p>
         </div>
         <div className="flex flex-wrap gap-2">
+          <ContactActions
+            message={`Hello ${resident.fullName}, this is HPM management.`}
+            name={resident.fullName}
+            phone={resident.whatsappNumber || resident.mobile}
+          />
           <Button asChild variant="secondary"><Link to={`/residents/${resident.id}/edit`}><Pencil />Edit Resident</Link></Button>
           <Button onClick={onAssign}><BedDouble />{resident.bedId ? 'Change Bed' : 'Assign Bed'}</Button>
           <Button onClick={onAddNote} variant="secondary"><StickyNote />Add Note</Button>

@@ -29,7 +29,11 @@ export function PropertiesPage() {
       />
       <PropertySummary properties={properties} />
       <PropertyFilters controls={controls} />
-      <section aria-live="polite">
+      <section
+        aria-live="polite"
+        className="ui-view-enter"
+        key={`${controls.view}-${controls.pagination.page}`}
+      >
         {controls.view === 'grid' ? (
           <PropertyGrid properties={controls.pageItems} />
         ) : (

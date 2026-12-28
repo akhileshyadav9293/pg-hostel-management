@@ -44,7 +44,7 @@ export function Topbar() {
   );
 
   return (
-    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border bg-card/95 px-4 backdrop-blur sm:px-6">
+    <header className="sticky top-0 z-30 flex h-16 items-center gap-3 border-b border-border/80 bg-card/90 px-4 shadow-[0_1px_0_rgba(15,23,42,0.02)] backdrop-blur-xl sm:px-6">
       <Button
         aria-label="Open navigation"
         className="lg:hidden"
@@ -63,6 +63,7 @@ export function Topbar() {
             {currentNavigation.title}
           </span>
         </div>
+        <p className="truncate text-sm font-semibold md:hidden">{currentNavigation.title}</p>
         <p className="mt-0.5 truncate text-sm font-semibold">
           {currentNavigation.title}
         </p>
@@ -70,7 +71,7 @@ export function Topbar() {
 
       <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2">
         <button
-          className="hidden h-10 w-56 items-center gap-2 rounded-lg border border-input bg-background px-3 text-left text-sm text-muted-foreground shadow-xs transition-colors hover:bg-muted md:flex xl:w-72"
+          className="hidden h-9 w-56 items-center gap-2 rounded-lg border border-input bg-background/70 px-3 text-left text-sm text-muted-foreground shadow-xs transition-[border-color,background-color,box-shadow] hover:border-slate-400/60 hover:bg-background focus-visible:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/20 md:flex xl:w-72 dark:hover:border-slate-500/60"
           onClick={() => toast.info('Global search is ready for data integration.')}
           type="button"
         >
@@ -90,7 +91,9 @@ export function Topbar() {
               variant="ghost"
             >
               <Bell />
-              <span className="absolute right-2 top-2 size-2 rounded-full border-2 border-card bg-primary" />
+              <span className="absolute right-2 top-2 size-2 rounded-full border-2 border-card bg-primary">
+                <span className="absolute inset-0 animate-ping rounded-full bg-primary/50" />
+              </span>
             </Button>
           </DropdownMenuTrigger>
           <DropdownMenuContent align="end" className="w-72">
@@ -120,10 +123,10 @@ export function Topbar() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <button
-              className="flex items-center gap-2 rounded-lg p-1.5 text-left transition-colors hover:bg-muted"
+              className="flex items-center gap-2 rounded-lg p-1.5 text-left transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30"
               type="button"
             >
-              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
+              <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground shadow-sm shadow-primary/20">
                 {demoUser.initials}
               </span>
               <span className="hidden lg:block">

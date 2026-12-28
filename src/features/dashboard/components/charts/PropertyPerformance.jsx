@@ -22,7 +22,10 @@ export function PropertyPerformance({ properties, className }) {
                 className="mt-2 h-2 overflow-hidden rounded-full bg-muted"
                 role="progressbar"
               >
-                <div className="h-full rounded-full bg-primary" style={{ width: `${property.occupancy}%` }} />
+                <div
+                  className="h-full rounded-full bg-primary transition-[width] duration-500 ease-out"
+                  style={{ width: `${property.occupancy}%` }}
+                />
               </div>
               <p className="mt-1.5 text-xs text-muted-foreground">
                 {property.occupiedBeds} of {property.totalBeds} beds occupied · {property.city}

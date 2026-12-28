@@ -32,7 +32,7 @@ export function SecondaryStats({ stats }) {
             const Icon = icons[stat.id];
 
             return (
-              <div className="min-w-0 bg-card p-4" key={stat.id}>
+              <div className="min-w-0 bg-card p-4 transition-colors hover:bg-primary/[0.025]" key={stat.id}>
                 <dt className="flex items-center gap-2 text-xs font-medium text-muted-foreground">
                   <Icon aria-hidden="true" className="size-4 shrink-0 text-primary" />
                   {stat.title}
