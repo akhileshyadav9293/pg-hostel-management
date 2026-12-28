@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 110" role="img" aria-labelledby="title desc">
+  <title id="title">HPM logo</title>
+  <desc id="desc">HPM — PG and Hostel Management</desc>
+  <g transform="translate(0 5) scale(.55)" fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 82 110 12l96 70" stroke="#6366f1"/>
+    <path d="M50 92v70m0-24h120m0-26v50" stroke="#6366f1"/>
+    <path d="M98 112h72v26H98Z" stroke="#a5b4fc"/>
+    <circle cx="74" cy="114" r="11" fill="#a5b4fc" stroke="none"/>
+  </g>
+  <text x="135" y="61" fill="#172033" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="48" font-weight="800" letter-spacing="3">HPM</text>
+  <rect x="136" y="74" width="27" height="4" rx="2" fill="#6366f1"/>
+  <text x="173" y="81" fill="#64748b" font-family="Inter, ui-sans-serif, system-ui, sans-serif" font-size="13" font-weight="600" letter-spacing="1">PG &amp; HOSTEL MANAGEMENT</text>
+</svg>

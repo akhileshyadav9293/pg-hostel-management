@@ -15,14 +15,18 @@ import { cn } from '@/utils/cn';
 function Brand({ collapsed = false }) {
   return (
     <div className={cn('flex h-16 items-center border-b border-border px-4', collapsed && 'justify-center')}>
-      <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground shadow-sm">
-        H
-      </span>
+      <img
+        alt=""
+        className="h-9 w-11 shrink-0"
+        height="36"
+        src="/hpm-mark.svg"
+        width="44"
+      />
       {!collapsed ? (
         <div className="ml-3 min-w-0">
-          <p className="truncate text-sm font-bold tracking-tight">{appMeta.name}</p>
+          <p className="truncate text-sm font-extrabold tracking-[0.16em]">{appMeta.name}</p>
           <p className="truncate text-[11px] text-muted-foreground">
-            Hostel management
+            {appMeta.productName}
           </p>
         </div>
       ) : null}
