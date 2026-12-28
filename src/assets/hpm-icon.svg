@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 180" role="img" aria-labelledby="title desc">
+  <title id="title">HPM logo icon</title>
+  <desc id="desc">A bed beneath a roof in the HPM indigo brand colors.</desc>
+  <g fill="none" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M14 82 110 12l96 70" stroke="#6366f1"/>
+    <path d="M50 92v70m0-24h120m0-26v50" stroke="#6366f1"/>
+    <path d="M98 112h72v26H98Z" stroke="#a5b4fc"/>
+  </g>
+  <circle cx="74" cy="114" r="11" fill="#a5b4fc"/>
+</svg>

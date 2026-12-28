@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 
 import { appMeta } from '@/constants/app';
 import { navigationItems } from '@/constants/navigation';
+import hpmIconUrl from '@/assets/hpm-icon.svg';
 import {
   Tooltip,
   TooltipContent,
@@ -19,7 +20,7 @@ function Brand({ collapsed = false }) {
         alt=""
         className="h-9 w-11 shrink-0"
         height="36"
-        src="/hpm-mark.svg"
+        src={hpmIconUrl}
         width="44"
       />
       {!collapsed ? (
