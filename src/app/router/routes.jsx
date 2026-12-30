@@ -79,10 +79,15 @@ import {
 } from '@/features/payments';
 import { ProtectedLayout } from '@/layouts/ProtectedLayout';
 import { NotFoundPage } from '@/pages/NotFoundPage';
+import { LoginPage } from '@/pages/LoginPage';
 import { PlaceholderPage } from '@/pages/PlaceholderPage';
+import {
+  ResidentPaymentsRoute,
+  ResidentPortalRoute,
+} from '@/features/resident-portal';
 
 const moduleRoutes = navigationItems
-  .filter((item) => !['/', '/properties', '/rooms-beds', '/residents', '/bookings', '/check-in-out', '/billing', '/payments'].includes(item.path))
+  .filter((item) => !['/', '/resident-portal', '/resident-portal/payments', '/properties', '/rooms-beds', '/residents', '/bookings', '/check-in-out', '/billing', '/payments'].includes(item.path))
   .map((item) => ({
     path: item.path.replace(/^\//, ''),
     element: <PlaceholderPage title={item.title} />,
@@ -90,10 +95,21 @@ const moduleRoutes = navigationItems
 
 export const routes = [
   {
+    path: '/login',
+    element: <LoginPage />,
+  },
+  {
     path: '/',
     element: <ProtectedLayout />,
     children: [
       { index: true, element: <DashboardRoute />, errorElement: <DashboardError /> },
+      {
+        path: 'resident-portal',
+        children: [
+          { index: true, element: <ResidentPortalRoute /> },
+          { path: 'payments', element: <ResidentPaymentsRoute /> },
+        ],
+      },
       {
         path: 'properties',
         children: [

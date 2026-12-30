@@ -11,6 +11,7 @@ import {
   ReceiptIndianRupee,
   Settings,
   ShieldCheck,
+  UserRound,
   UserRoundCog,
   UsersRound,
   Utensils,
@@ -22,6 +23,7 @@ import {
 
 export const navigationItems = [
   { title: 'Dashboard', path: '/', icon: LayoutDashboard },
+  { title: 'Resident Portal', path: '/resident-portal', icon: UserRound },
   { title: 'Properties', path: '/properties', icon: Building2 },
   { title: 'Rooms & Beds', path: '/rooms-beds', icon: BedDouble },
   { title: 'Residents', path: '/residents', icon: UsersRound },
@@ -37,6 +39,7 @@ export const navigationItems = [
     icon: ReceiptIndianRupee,
   },
   { title: 'Payments', path: '/payments', icon: WalletCards },
+  { title: 'My Payments', path: '/resident-portal/payments', icon: WalletCards },
   { title: 'Expenses', path: '/expenses', icon: BanknoteArrowDown },
   { title: 'Staff', path: '/staff', icon: UserRoundCog },
   { title: 'Complaints', path: '/complaints', icon: ShieldCheck },

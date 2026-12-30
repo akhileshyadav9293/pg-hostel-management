@@ -9,10 +9,11 @@ import {
   Sun,
   UserRound,
 } from 'lucide-react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
 import { Button } from '@/components/ui/Button';
+import { canAccessPath, getCurrentRoleId } from '@/constants/roleAccess';
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -28,15 +29,50 @@ import { useUiStore } from '@/store/useUiStore';
 
 function findCurrentNavigation(pathname) {
   return (
-    navigationItems.find(
-      (item) => item.path === pathname || pathname.startsWith(`${item.path}/`),
-    ) ?? navigationItems[0]
+    navigationItems
+      .filter(
+        (item) =>
+          item.path === pathname || pathname.startsWith(`${item.path}/`),
+      )
+      .sort((first, second) => second.path.length - first.path.length)[0] ??
+    navigationItems[0]
   );
+}
+
+function getDisplayName(email, fallbackName) {
+  const nameParts = email
+    ?.split('@')[0]
+    .replace(/[._+-]+/g, ' ')
+    .replace(/\d+/g, ' ')
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean);
+
+  if (!nameParts?.length) return fallbackName;
+  return nameParts
+    .map((part) => `${part[0].toUpperCase()}${part.slice(1)}`)
+    .join(' ');
 }
 
 export function Topbar() {
   const location = useLocation();
+  const navigate = useNavigate();
   const currentNavigation = findCurrentNavigation(location.pathname);
+  const roleId = getCurrentRoleId();
+  const storedRole = window.sessionStorage.getItem('hpm-role-label') ?? window.localStorage.getItem('hpm-role-label');
+  const storedEmail = window.sessionStorage.getItem('hpm-user-email') ?? window.localStorage.getItem('hpm-user-email');
+  const currentUser = {
+    ...demoUser,
+    name: getDisplayName(storedEmail, demoUser.name),
+    role: storedRole || demoUser.role,
+    email: storedEmail || demoUser.email,
+  };
+  const initials = currentUser.name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join('')
+    .toUpperCase();
   const theme = useThemeStore((state) => state.theme);
   const toggleTheme = useThemeStore((state) => state.toggleTheme);
   const setMobileSidebarOpen = useUiStore(
@@ -127,14 +163,14 @@ export function Topbar() {
               type="button"
             >
               <span className="flex size-8 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground shadow-sm shadow-primary/20">
-                {demoUser.initials}
+                {initials}
               </span>
               <span className="hidden lg:block">
                 <span className="block max-w-28 truncate text-sm font-medium">
-                  {demoUser.name}
+                  {currentUser.name}
                 </span>
                 <span className="block text-xs text-muted-foreground">
-                  {demoUser.role}
+                  {currentUser.role}
                 </span>
               </span>
               <ChevronDown className="hidden size-3.5 text-muted-foreground lg:block" />
@@ -143,23 +179,40 @@ export function Topbar() {
           <DropdownMenuContent className="w-56">
             <DropdownMenuLabel>
               <span className="block text-sm font-medium text-foreground">
-                {demoUser.name}
+                {currentUser.name}
               </span>
-              <span className="mt-0.5 block font-normal">{demoUser.email}</span>
+              <span className="mt-0.5 block font-normal">{currentUser.email}</span>
             </DropdownMenuLabel>
             <DropdownMenuSeparator />
-            <DropdownMenuItem asChild>
-              <Link to="/settings">
-                <UserRound className="size-4" />
-                Profile
-              </Link>
-            </DropdownMenuItem>
+            {roleId === 'resident' ? (
+              <DropdownMenuItem asChild>
+                <Link to="/resident-portal">
+                  <UserRound className="size-4" />
+                  My Portal
+                </Link>
+              </DropdownMenuItem>
+            ) : canAccessPath(roleId, '/settings') ? (
+              <DropdownMenuItem asChild>
+                <Link to="/settings">
+                  <UserRound className="size-4" />
+                  Profile
+                </Link>
+              </DropdownMenuItem>
+            ) : null}
             <DropdownMenuSeparator />
             <DropdownMenuItem
               className="text-destructive focus:text-destructive"
-              onSelect={() =>
-                toast.info('Logout is a placeholder until authentication is added.')
-              }
+              onSelect={() => {
+                window.sessionStorage.removeItem('hpm-auth');
+                window.sessionStorage.removeItem('hpm-role');
+                window.sessionStorage.removeItem('hpm-role-label');
+                window.sessionStorage.removeItem('hpm-user-email');
+                window.localStorage.removeItem('hpm-auth');
+                window.localStorage.removeItem('hpm-role');
+                window.localStorage.removeItem('hpm-role-label');
+                window.localStorage.removeItem('hpm-user-email');
+                navigate('/login', { replace: true });
+              }}
             >
               <LogOut className="size-4" />
               Logout

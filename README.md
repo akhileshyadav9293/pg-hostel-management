@@ -40,6 +40,18 @@ Available scripts:
 - `npm run build` - create a production build in `dist/`
 - `npm run preview` - preview the production build locally
 
+## Demo Roles
+
+Sign in at `/login` with any non-empty email and password to preview a role.
+The Property Admin role can access every module. Property Managers get property
+operations and finance; Staff get day-to-day operations and an operations-only
+dashboard; Residents get their resident portal, personal payments, complaints
+and notifications. Residents can use `aarav.jain.1@resident.demo` to preview a
+linked sample profile.
+
+Role navigation and route restrictions are frontend demo behavior only. A
+production deployment must enforce authentication and permissions in its backend.
+
 Copy `.env.example` to `.env` when environment values are needed. Only variables
 prefixed with `VITE_` are exposed to frontend code.
 

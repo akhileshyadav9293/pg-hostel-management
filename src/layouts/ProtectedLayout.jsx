@@ -1,13 +1,35 @@
-import { Outlet, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, useLocation } from 'react-router-dom';
 
 import { Sidebar } from '@/layouts/Sidebar';
 import { Topbar } from '@/layouts/Topbar';
+import {
+  canAccessPath,
+  getCurrentRoleId,
+  getRoleHomePath,
+} from '@/constants/roleAccess';
 import { useUiStore } from '@/store/useUiStore';
 import { cn } from '@/utils/cn';
 
 export function ProtectedLayout() {
   const collapsed = useUiStore((state) => state.sidebarCollapsed);
   const location = useLocation();
+  const roleId = getCurrentRoleId();
+  const homePath = getRoleHomePath(roleId);
+  const authenticated =
+    window.sessionStorage.getItem('hpm-auth') === 'true' ||
+    window.localStorage.getItem('hpm-auth') === 'true';
+
+  if (!authenticated) {
+    return <Navigate replace to="/login" />;
+  }
+
+  if (location.pathname === '/' && homePath !== '/') {
+    return <Navigate replace to={homePath} />;
+  }
+
+  if (!canAccessPath(roleId, location.pathname)) {
+    return <Navigate replace to={homePath} />;
+  }
 
   return (
     <div className="min-h-dvh bg-background">

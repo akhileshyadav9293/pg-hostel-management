@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom';
 
 import { appMeta } from '@/constants/app';
 import { navigationItems } from '@/constants/navigation';
+import { canAccessPath, getCurrentRoleId } from '@/constants/roleAccess';
 import hpmIconUrl from '@/assets/hpm-icon.svg';
 import {
   Tooltip,
@@ -14,43 +15,61 @@ import {
 import { useUiStore } from '@/store/useUiStore';
 import { cn } from '@/utils/cn';
 
-function Brand({ collapsed = false }) {
+function Brand({ collapsed = false, onToggle }) {
   return (
-    <div className={cn('flex h-16 items-center border-b border-border px-4', collapsed && 'justify-center')}>
-      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/8 ring-1 ring-primary/10">
+    <div className={cn('flex h-16 shrink-0 items-center border-b border-border px-4', collapsed ? 'justify-center gap-1 px-2' : 'gap-3')}>
+      <span className={cn('flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/8 ring-1 ring-primary/10', collapsed && 'size-8 rounded-lg')}>
         <img
           alt="HPM"
-          className="h-8 w-10"
+          className={cn('h-8 w-10', collapsed && 'h-6 w-7')}
           height="32"
           src={hpmIconUrl}
           width="40"
         />
       </span>
       {!collapsed ? (
-        <div className="ml-3 min-w-0">
+        <div className="min-w-0 flex-1">
           <p className="truncate text-sm font-extrabold tracking-[0.16em]">{appMeta.name}</p>
           <p className="truncate text-[11px] text-muted-foreground">
             {appMeta.productName}
           </p>
         </div>
       ) : null}
+      {onToggle ? (
+        <button
+          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
+          className={cn(
+            'ml-auto flex size-8 shrink-0 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40',
+            collapsed && 'ml-0 size-7',
+          )}
+          onClick={onToggle}
+          type="button"
+        >
+          {collapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
+        </button>
+      ) : null}
     </div>
   );
 }
 
-function SidebarNav({ collapsed, onNavigate }) {
+function SidebarNav({ collapsed, onNavigate, roleId }) {
+  const visibleItems = navigationItems.filter((item) =>
+    canAccessPath(roleId, item.path),
+  );
+
   return (
     <nav className="flex-1 space-y-1 overflow-y-auto px-3 py-4" aria-label="Main navigation">
-      {navigationItems.map((item) => {
+      {visibleItems.map((item) => {
         const Icon = item.icon;
         const link = (
           <NavLink
             aria-label={collapsed ? item.title : undefined}
             className={({ isActive }) =>
               cn(
-                'ui-ai-nav-link group relative flex h-10 items-center overflow-hidden rounded-lg px-3 text-sm font-medium text-muted-foreground transition-[background-color,color,transform,box-shadow] duration-150 before:absolute before:inset-y-2 before:left-0 before:w-0.5 before:rounded-full before:bg-primary before:opacity-0 before:transition-opacity hover:bg-muted/70 hover:text-foreground active:scale-[0.99]',
+                'ui-ai-nav-link group relative flex h-10 items-center overflow-hidden rounded-lg border border-transparent px-3 text-sm font-medium text-muted-foreground transition-[background-color,border-color,color,transform,box-shadow] duration-150 hover:bg-muted/70 hover:text-foreground active:scale-[0.99]',
                 collapsed && 'justify-center px-0',
-                isActive && 'bg-primary/10 text-primary shadow-xs before:opacity-100 hover:bg-primary/15 hover:text-primary',
+                isActive && 'border-primary/20 bg-primary/10 text-primary shadow-xs hover:bg-primary/15 hover:text-primary',
+                collapsed && isActive && 'bg-primary/15 ring-1 ring-primary/25',
               )
             }
             end={item.path === '/'}
@@ -88,6 +107,7 @@ function SidebarNav({ collapsed, onNavigate }) {
 }
 
 export function Sidebar() {
+  const roleId = getCurrentRoleId();
   const collapsed = useUiStore((state) => state.sidebarCollapsed);
   const toggleSidebar = useUiStore((state) => state.toggleSidebar);
   const mobileOpen = useUiStore((state) => state.mobileSidebarOpen);
@@ -120,35 +140,30 @@ export function Sidebar() {
           collapsed ? 'w-20' : 'w-64',
         )}
       >
-        <Brand collapsed={collapsed} />
-        <SidebarNav collapsed={collapsed} />
-        <div className={cn('mx-3 mb-3', collapsed && 'mx-2')}>
+        <Brand collapsed={collapsed} onToggle={toggleSidebar} />
+        <SidebarNav collapsed={collapsed} roleId={roleId} />
+        <div className={cn('mx-3 mb-2', collapsed && 'mx-2')}>
           <div
             className={cn(
-              'flex items-center gap-3 rounded-xl border border-primary/10 bg-primary/[0.045] p-3',
+              'ui-card-hover relative flex items-center gap-3 overflow-hidden rounded-xl border border-primary/15 bg-gradient-to-br from-primary/10 via-primary/[0.06] to-accent/10 p-3 shadow-sm shadow-primary/5',
               collapsed && 'justify-center p-2.5',
             )}
           >
-            <span className="relative flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary text-primary-foreground shadow-sm shadow-primary/20">
+            <span className="relative flex size-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-indigo-500 text-primary-foreground shadow-md shadow-primary/25">
               <Sparkles className="size-4" />
               <span className="absolute -right-0.5 -top-0.5 size-2 rounded-full border-2 border-card bg-emerald-500" />
             </span>
             {!collapsed ? (
               <div className="min-w-0">
-                <p className="text-xs font-semibold text-foreground">AI-ready workspace</p>
+                <p className="truncate text-xs font-semibold text-foreground">Ready work space</p>
                 <p className="truncate text-[10px] text-muted-foreground">Smart, connected operations</p>
               </div>
             ) : null}
           </div>
         </div>
-        <button
-          aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-          className="mx-3 mb-4 flex h-9 items-center justify-center rounded-lg border border-border bg-muted/40 text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
-          onClick={toggleSidebar}
-          type="button"
-        >
-          {collapsed ? <ChevronRight className="size-4" /> : <ChevronLeft className="size-4" />}
-        </button>
+        <div className={cn('border-t border-border px-3 py-3 text-center text-[10px] text-muted-foreground', collapsed && 'px-1')}>
+          {collapsed ? `© ${new Date().getFullYear()}` : `© ${new Date().getFullYear()} HPM all rights reserved.`}
+        </div>
       </aside>
 
       <div
@@ -182,7 +197,11 @@ export function Sidebar() {
         <SidebarNav
           collapsed={false}
           onNavigate={() => setMobileSidebarOpen(false)}
+          roleId={roleId}
         />
+        <div className="border-t border-border px-4 py-3 text-center text-[10px] text-muted-foreground">
+          © {new Date().getFullYear()} HPM
+        </div>
       </aside>
     </TooltipProvider>
   );

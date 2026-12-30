@@ -1,2 +1,4 @@
-// Public exports for the resident portal feature.
-export {};
+export {
+  ResidentPaymentsRoute,
+  ResidentPortalRoute,
+} from './components/ResidentPortalRouteLoader';
